@@ -177,4 +177,180 @@ Set-CalendarProcessing -Identity "quietspace@erock.com" `
         -DeleteComments $false `
         -DeleteSubject $false `
         -RemovePrivateProperty $false
+
+## Swing Space Updates
+
+# Connect to Microsoft Graph using the app registration credentials, if not already connected. For password expiration. 
+$graphConnection = Get-MgContext -ErrorAction SilentlyContinue
+if (-not $graphConnection) {
+    Connect-MgGraph `
+        -ClientId $env:AZURE_CLIENT_ID `
+        -TenantId $env:AZURE_TENANT_DOMAIN `
+        -CertificateThumbprint $env:AZURE_CLIENT_CERTIFICATE_THUMBPRINT
+}
+else {
+    Write-Host "Already connected to Microsoft Graph." -ForegroundColor Green
+}
+
+#Connect Exchange if not already connected
+try {
+    $Connection = Get-ConnectionInformation -ErrorAction SilentlyContinue
+
+    if (-not $Connection -or $Connection.State -ne "Connected") {
+        Connect-ExchangeOnline -CertificateThumbprint $env:AZURE_CLIENT_CERTIFICATE_THUMBPRINT  -AppId $env:AZURE_CLIENT_ID -Organization $env:AZURE_TENANT_DOMAIN
+    }
+    else {
+        Write-Host "Already connected to Exchange Online." -ForegroundColor Green
+    }
+}
+catch {
+    Connect-ExchangeOnline -CertificateThumbprint $env:AZURE_CLIENT_CERTIFICATE_THUMBPRINT  -AppId $env:AZURE_CLIENT_ID -Organization $env:AZURE_TENANT_DOMAIN
+}
+
+$RoomListName = "Swing Space Rooms"
+$BuildingName = "Swing Space"
+
+$Rooms = @(
+    @{
+        Name  = "Acadia"
+        Email = "acadia@erock.com"
+    },
+    @{
+        Name  = "Everglades"
+        Email = "everglades@erock.com"
+    },
+    @{
+        Name  = "Sequoia"
+        Email = "sequoia@erock.com"
+    }
+)
+
+# ------------------------------------------------------------
+# Create the three room mailboxes
+# ------------------------------------------------------------
+
+foreach ($Room in $Rooms) {
+
+    $ExistingRoom = Get-Mailbox `
+        -Identity $Room.Email `
+        -ErrorAction SilentlyContinue
+
+    if (-not $ExistingRoom) {
+
+        Write-Host "Creating room mailbox: $($Room.Name)" `
+            -ForegroundColor Green
+
+        New-Mailbox `
+            -Name $Room.Name `
+            -DisplayName $Room.Name `
+            -Alias ($Room.Email.Split("@")[0]) `
+            -PrimarySmtpAddress $Room.Email `
+            -Room
+    }
+    else {
+
+        Write-Host "$($Room.Name) already exists. Skipping mailbox creation." `
+            -ForegroundColor Yellow
+    }
+}
+
+# ------------------------------------------------------------
+# Create the Swing Space Room List
+# ------------------------------------------------------------
+
+$ExistingRoomList = Get-DistributionGroup `
+    -Identity $RoomListName `
+    -ErrorAction SilentlyContinue
+
+if (-not $ExistingRoomList) {
+
+    Write-Host "Creating Room List: $RoomListName" `
+        -ForegroundColor Green
+
+    New-DistributionGroup `
+        -Name $RoomListName `
+        -primarysmtpaddress "$RoomListName@erock.com" `
+        -RoomList
+}
+else {
+
+    Write-Host "$RoomListName already exists." `
+        -ForegroundColor Yellow
+}
+
+# ------------------------------------------------------------
+# Add the rooms to the Room List
+# ------------------------------------------------------------
+
+$ExistingMembers = @(
+    Get-DistributionGroupMember `
+        -Identity $RoomListName |
+        Select-Object -ExpandProperty PrimarySmtpAddress
+)
+
+foreach ($Room in $Rooms) {
+
+    if ($Room.Email -notin $ExistingMembers) {
+
+        Write-Host "Adding $($Room.Name) to $RoomListName" `
+            -ForegroundColor Green
+
+        Add-DistributionGroupMember `
+            -Identity $RoomListName `
+            -Member $Room.Email
+    }
+    else {
+
+        Write-Host "$($Room.Name) is already in $RoomListName" `
+            -ForegroundColor Yellow
+    }
+}
+
+# ------------------------------------------------------------
+# Set the Building property
+# ------------------------------------------------------------
+
+foreach ($Room in $Rooms) {
+
+    $Place = Get-Place -Identity $Room.Email
+
+    if ($Place.Building -ne $BuildingName) {
+
+        Write-Host "Setting $($Room.Name) building to $BuildingName" `
+            -ForegroundColor Green
+
+        Set-Place `
+            -Identity $Room.Email `
+            -Building $BuildingName
+    }
+    else {
+
+        Write-Host "$($Room.Name) is already assigned to $BuildingName" `
+            -ForegroundColor Yellow
+    }
+}
+
+# ------------------------------------------------------------
+# Verification
+# ------------------------------------------------------------
+
+Write-Host "`n--- Room List ---" -ForegroundColor Cyan
+
+Get-DistributionGroup -Identity $RoomListName |
+    Format-List DisplayName,PrimarySmtpAddress,RecipientTypeDetails
+
+
+Write-Host "`n--- Room List Members ---" -ForegroundColor Cyan
+
+Get-DistributionGroupMember -Identity $RoomListName |
+    Select-Object DisplayName,PrimarySmtpAddress
+
+
+Write-Host "`n--- Place Configuration ---" -ForegroundColor Cyan
+
+foreach ($Room in $Rooms) {
+
+    Get-Place -Identity $Room.Email |
+        Select-Object DisplayName,Building,Floor,Capacity
+}
  #>
