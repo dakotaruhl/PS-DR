@@ -141,6 +141,6 @@ else {
 
 <# Example:
  .\R-Exchange\MESG-Set-AddMembers.ps1 `
-     -CsvPath "C:\Users\DakotaRuhl\Downloads\OnePlanUsers (1).csv" `
-     -GroupEmailAddress "oneplanusers@erock.com"
+     -CsvPath "C:\Users\DakotaRuhl\Downloads\InviteUsersTemplate.csv" `
+     -GroupEmailAddress "IR-ExternalParticipants@erock.com"
 #>

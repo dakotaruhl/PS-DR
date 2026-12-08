@@ -623,3 +623,14 @@ $VerificationResults = foreach ($Room in $RoomsToProcess) {
 }
 
 $VerificationResults | Format-Table -AutoSize
+
+## Rename Room list
+Set-DistributionGroup `
+    -Identity "Post Oak" `
+    -Name "Post Oak 3" `
+    -DisplayName "Post Oak 3" `
+    -Alias "PostOak3Rooms" `
+    -PrimarySmtpAddress "postoak3rooms@erock.com"
+
+Get-DistributionGroup -Identity "postoak3rooms@erock.com" |
+    Format-List Name,DisplayName,Alias,PrimarySmtpAddress,EmailAddresses,RecipientTypeDetails

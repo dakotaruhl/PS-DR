@@ -10,7 +10,8 @@ $userIdentitiesRemove = @(
 # Vine Rooms 
 # Titan Rooms
 # Hyperion Rooms
-$roomListName = "Titan Rooms"
+# Post Oak 3 Rooms
+$roomListName = "Post Oak 3"
 
 # Get all rooms
 $roomList = Get-DistributionGroup `

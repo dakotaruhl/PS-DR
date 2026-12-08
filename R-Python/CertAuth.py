@@ -138,3 +138,4 @@ def get_key_vault_secret():
         KEY_VAULT_URL,
         CERTIFICATE_NAME
     )
+
