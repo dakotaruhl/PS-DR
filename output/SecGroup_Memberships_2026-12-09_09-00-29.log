@@ -1,0 +1,80 @@
+**********************
+PowerShell transcript start
+Start time: 20261209090029
+Username: AzureAD\DakotaRuhl
+RunAs User: AzureAD\DakotaRuhl
+Configuration Name: 
+Machine: 22397HM-DRUHL (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Users\DakotaRuhl\AppData\Local\Microsoft\WindowsApps\Microsoft.PowerShell_8wekyb3d8bbwe\pwsh.exe -NoProfile -ExecutionPolicy Bypass -Command Import-Module 'c:\Users\DakotaRuhl\.vscode\extensions\ms-vscode.powershell-2025.4.0\modules\PowerShellEditorServices\PowerShellEditorServices.psd1'; Start-EditorServices -HostName 'Visual Studio Code Host' -HostProfileId 'Microsoft.VSCode' -HostVersion '2025.4.0' -BundledModulesPath 'c:\Users\DakotaRuhl\.vscode\extensions\ms-vscode.powershell-2025.4.0\modules' -EnableConsoleRepl -StartupBanner "PowerShell Extension v2025.4.0
+Copyright (c) Microsoft Corporation.
+
+https://aka.ms/vscode-powershell
+Type 'help' to get help.
+" -LogLevel 'Warning' -LogPath 'c:\Users\DakotaRuhl\AppData\Roaming\Code\logs\20261209T084900\window1\exthost\ms-vscode.powershell' -SessionDetailsPath 'c:\Users\DakotaRuhl\AppData\Roaming\Code\User\globalStorage\ms-vscode.powershell\sessions\PSES-VSCode-28420-769049.json' -FeatureFlags @() 
+Process ID: 16748
+PSVersion: 7.7.0
+PSEdition: Core
+GitCommitId: 7.7.0
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Run started: 12/09/2026 09:00:29 AM -06:00
+Excel output: C:\Users\DakotaRuhl\Documents\PS-DR\output\SecGroup_Memberships_2026-12-09_09-00-29.xlsx
+Transcript: C:\Users\DakotaRuhl\Documents\PS-DR\output\SecGroup_Memberships_2026-12-09_09-00-29.log
+Finding security groups whose display name begins with 'BC-ROLE'...
+Found 43 matching security groups.
+[1/43] Processing BC-ROLE-Accounting Basic
+[2/43] Processing BC-ROLE-Accounting External
+[3/43] Processing BC-ROLE-Accounts Payable
+[4/43] Processing BC-ROLE-Accounts Receivable
+[5/43] Processing BC-ROLE-Administrator
+[6/43] Processing BC-ROLE-Approvers
+[7/43] Processing BC-ROLE-Banking
+[8/43] Processing BC-ROLE-BC Contractor
+[9/43] Processing BC-ROLE-BI Developer
+[10/43] Processing BC-ROLE-Contracts Manager
+[11/43] Processing BC-ROLE-Controller
+[12/43] Processing BC-ROLE-Engineering
+[13/43] Processing BC-ROLE-Executive
+[14/43] Processing BC-ROLE-External Developer
+[15/43] Processing BC-ROLE-Finance
+[16/43] Processing BC-ROLE-Financial Reporting
+[17/43] Processing BC-ROLE-Fixed Assets
+[18/43] Processing BC-ROLE-Gen Journal
+[19/43] Processing BC-ROLE-Inventory
+[20/43] Processing BC-ROLE-Inventory Mgr
+[21/43] Processing BC-ROLE-IT Support
+[22/43] Processing BC-ROLE-Item Master Maintain
+[23/43] Processing BC-ROLE-Manufacturing
+[24/43] Processing BC-ROLE-Mfg Acct
+[25/43] Processing BC-ROLE-Planning
+[26/43] Processing BC-ROLE-PQUOTES
+[27/43] Processing BC-ROLE-Procurement
+[28/43] Processing BC-ROLE-Procurement Manager
+[29/43] Processing BC-ROLE-Production
+[30/43] Processing BC-ROLE-Project Acct
+[31/43] Processing BC-ROLE-Project Mgmt
+[32/43] Processing BC-ROLE-Purchase Invoicing
+[33/43] Processing BC-ROLE-Quality
+[34/43] Processing BC-ROLE-RCV Only
+[35/43] Processing BC-ROLE-Sales Invoicing
+[36/43] Processing BC-ROLE-Sales Mgmt
+[37/43] Processing BC-ROLE-Service
+[38/43] Processing BC-ROLE-SPV Accountant
+[39/43] Processing BC-ROLE-Team Member
+[40/43] Processing BC-ROLE-Treasury
+[41/43] Processing BC-ROLE-UOM Maintenance
+[42/43] Processing BC-ROLE-Warehouse
+[43/43] Processing BC-ROLE-Warehouse-Temp
+Export complete.
+Groups found: 43
+Groups with errors: 0
+Excel output: C:\Users\DakotaRuhl\Documents\PS-DR\output\SecGroup_Memberships_2026-12-09_09-00-29.xlsx
+**********************
+PowerShell transcript end
+End time: 20261209090048
+**********************

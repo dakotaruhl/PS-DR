@@ -1,0 +1,38 @@
+{
+  "Script": "Get-PersonalDeveloperEnvironmentInventory-Updated.ps1",
+  "RunStartedUtc": "2026-12-10T19:07:35.8524927Z",
+  "RunFinishedUtc": "2026-12-10T19:07:49.1688971Z",
+  "AuthenticationMode": "ServicePrincipalCertificate",
+  "PowerPlatformClientId": "b17302ee-cf27-4fab-a776-700db404286f",
+  "GraphOwnerResolutionEnabled": true,
+  "GraphClientId": "ea2ca49b-d0df-4774-b611-86cf9dc9629f",
+  "DataverseClientId": "b17302ee-cf27-4fab-a776-700db404286f",
+  "Endpoint": "prod",
+  "TenantId": "0bdf0e1f-a359-4b5c-9b79-9357e35ff8c6",
+  "DeveloperEnvironmentsInScope": 7,
+  "EnvironmentsConfirmedEmpty": 0,
+  "EnvironmentsConfirmedNonEmpty": 1,
+  "EnvironmentsWithUnknownStatus": 6,
+  "Apps": 1,
+  "CloudFlows": 0,
+  "SolutionsInReport": 0,
+  "DataverseTablesInReport": 0,
+  "Errors": 8,
+  "OutputDirectory": "C:\\Users\\DakotaRuhl\\Documents\\PS-DR\\PowerPlatform-DeveloperInventory-20261210-130735",
+  "TenantChangesMade": false,
+  "ReadOnlyTenantOperations": [
+    "Get-AdminPowerAppEnvironment",
+    "Get-AdminPowerApp",
+    "Get-AdminFlow",
+    "Dataverse Web API GET"
+  ],
+  "Files": [
+    "DeveloperEnvironmentInventory.csv",
+    "DeveloperEnvironmentResources.csv",
+    "DeveloperEnvironmentApps.csv",
+    "DeveloperEnvironmentFlows.csv",
+    "DeveloperEnvironmentSolutions.csv",
+    "DeveloperEnvironmentDataverseTables.csv",
+    "DeveloperEnvironmentInventoryErrors.csv"
+  ]
+}

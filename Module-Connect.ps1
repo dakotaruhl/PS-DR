@@ -60,3 +60,12 @@ $env:AZURE_TENANT_ID
 
 #########################################################################################################
 ##### General Testing #####
+
+$group = Get-Recipient "roomcalendareditors@erock.com"
+
+$group | Format-List `
+    DisplayName,RecipientTypeDetails,ExternalDirectoryObjectId
+
+Get-DistributionGroupMember `
+    -Identity "roomcalendareditors@erock.com" |
+    Select-Object DisplayName,PrimarySmtpAddress

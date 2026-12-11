@@ -17,3 +17,24 @@ Remove-MailboxFolderPermission -Identity $calendarIdentity -User $userIdentityRe
 
 Get-FocusedInbox -Identity Jcarrington@enchantedrock.com
 Set-FocusedInbox -Identity Jcarrington@enchantedrock.com -FocusedInboxOn $false
+
+
+
+# Undo the changes
+Set-CalendarProcessing -Identity "Everglades@erock.com" `
+    -ResourceDelegates @() `
+    -BookInPolicy @() `
+    -AllBookInPolicy $true `
+    -AllRequestInPolicy $false `
+    -AllRequestOutOfPolicy $false
+
+
+# Apply settings
+Get-Recipient -Identity "yosemite@erock.com" |
+    Format-List Name,DisplayName,Alias,PrimarySmtpAddress,EmailAddresses
+
+Get-Recipient -ResultSize Unlimited |
+    Where-Object {
+        $_.Name -eq "Yosemite"
+    } |
+    Format-List Name,DisplayName,Alias,PrimarySmtpAddress,RecipientTypeDetails,DistinguishedName,Guid
