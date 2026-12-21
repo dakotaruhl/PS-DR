@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "appId": "3a39c416-2dc3-4acf-bd79-e2c37242b02c",
+  "appDisplayName": "Contract Repository",
+  "region": "prod",
+  "appType": "CodeApp",
+  "environmentId": "62de1dae-885c-ef41-84dc-9a67b8a6ec01",
+  "description": " ",
+  "buildPath": "./dist",
+  "buildEntryPoint": "index.html",
+  "localAppUrl": "http://localhost:3000",
+  "logoPath": "Default",
+  "connectionReferences": {
+    "a26dbbc8-1c6a-4378-9110-7aefaa7e58b7": {
+      "id": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline",
+      "displayName": "SharePoint",
+      "dataSources": [
+        "contractexhibits",
+        "sharepointonline"
+      ],
+      "dataSets": {
+        "https://enchantedrock.sharepoint.com/sites/ProjectManagement": {
+          "dataSources": {
+            "contractexhibits": {
+              "tableName": "Contract Exhibits"
+            }
+          }
+        }
+      }
+    }
+  },
+  "databaseReferences": {}
+}

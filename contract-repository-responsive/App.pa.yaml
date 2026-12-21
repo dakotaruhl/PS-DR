@@ -1,0 +1,87 @@
+App:
+  Properties:
+    Formulas: |-
+      =// Library color tokens: the only App.Formulas lines this layout needs. Skip them if App.Formulas already has a line that starts with nfColor: a second copy breaks the formulas until it is removed.
+      nfColor = {
+          Light: {
+              Primary:           RGBA(37, 99, 235, 1),
+              OnPrimary:         RGBA(255, 255, 255, 1),
+              PrimarySoft:       RGBA(239, 246, 255, 1),
+              PrimaryTint:       RGBA(37, 99, 235, 0.1),
+              PrimaryTintStrong: RGBA(37, 99, 235, 0.16),
+              Canvas:            RGBA(248, 250, 252, 1),
+              Surface:           RGBA(255, 255, 255, 1),
+              SurfaceAlt:        RGBA(241, 245, 249, 1),
+              NavSurface:        RGBA(13, 17, 23, 1),
+              Overlay:           RGBA(0, 0, 0, 0.5),
+              TextStrong:        RGBA(30, 41, 59, 1),
+              TextBody:          RGBA(71, 85, 105, 1),
+              TextMuted:         RGBA(100, 116, 139, 1),
+              TextFaint:         RGBA(148, 163, 184, 1),
+              Border:            RGBA(226, 232, 240, 1),
+              BorderStrong:      RGBA(203, 213, 225, 1),
+              Divider:           RGBA(241, 245, 249, 1),
+              SuccessFill:       RGBA(220, 252, 231, 1),
+              SuccessText:       RGBA(21, 128, 61, 1),
+              SuccessSolid:      RGBA(22, 163, 74, 1),
+              SuccessTrack:      RGBA(187, 247, 208, 1),
+              InfoFill:          RGBA(219, 234, 254, 1),
+              InfoText:          RGBA(29, 78, 216, 1),
+              InfoTrack:         RGBA(191, 219, 254, 1),
+              WarnFill:          RGBA(254, 243, 199, 1),
+              WarnText:          RGBA(180, 83, 9, 1),
+              DangerFill:        RGBA(254, 226, 226, 1),
+              DangerText:        RGBA(185, 28, 28, 1),
+              DangerSolid:       RGBA(239, 68, 68, 1),
+              NeutralFill:       RGBA(241, 245, 249, 1),
+              NeutralText:       RGBA(71, 85, 105, 1),
+              PrimaryHex:        "2563EB",
+              TextFaintHex:      "94A3B8",
+              Transparent:       RGBA(0, 0, 0, 0)
+          },
+          Dark: {
+              Primary:           RGBA(59, 130, 246, 1),
+              OnPrimary:         RGBA(255, 255, 255, 1),
+              PrimarySoft:       RGBA(23, 37, 84, 1),
+              PrimaryTint:       RGBA(59, 130, 246, 0.15),
+              PrimaryTintStrong: RGBA(59, 130, 246, 0.25),
+              Canvas:            RGBA(15, 23, 42, 1),
+              Surface:           RGBA(30, 41, 59, 1),
+              SurfaceAlt:        RGBA(41, 53, 72, 1),
+              NavSurface:        RGBA(13, 17, 23, 1),
+              Overlay:           RGBA(0, 0, 0, 0.6),
+              TextStrong:        RGBA(248, 250, 252, 1),
+              TextBody:          RGBA(203, 213, 225, 1),
+              TextMuted:         RGBA(148, 163, 184, 1),
+              TextFaint:         RGBA(100, 116, 139, 1),
+              Border:            RGBA(51, 65, 85, 1),
+              BorderStrong:      RGBA(71, 85, 105, 1),
+              Divider:           RGBA(41, 53, 72, 1),
+              SuccessFill:       RGBA(20, 83, 45, 1),
+              SuccessText:       RGBA(134, 239, 172, 1),
+              SuccessSolid:      RGBA(34, 197, 94, 1),
+              SuccessTrack:      RGBA(20, 83, 45, 1),
+              InfoFill:          RGBA(30, 58, 138, 1),
+              InfoText:          RGBA(147, 197, 253, 1),
+              InfoTrack:         RGBA(30, 58, 138, 1),
+              WarnFill:          RGBA(120, 53, 15, 1),
+              WarnText:          RGBA(252, 211, 77, 1),
+              DangerFill:        RGBA(127, 29, 29, 1),
+              DangerText:        RGBA(252, 165, 165, 1),
+              DangerSolid:       RGBA(248, 113, 113, 1),
+              NeutralFill:       RGBA(51, 65, 85, 1),
+              NeutralText:       RGBA(203, 213, 225, 1),
+              PrimaryHex:        "3B82F6",
+              TextFaintHex:      "64748B",
+              Transparent:       RGBA(0, 0, 0, 0)
+          }
+      };
+      nfIsDark = gblThemeName = "Dark";
+      nfTheme = If(nfIsDark, nfColor.Dark, nfColor.Light);
+    OnStart: |-
+      =Set(varSearchTerm, "");
+      Set(varRepositoryStatus, "Loading repository");
+      Set(varRepositoryError, "");
+      Set(varUploadStatus, "");
+    StartScreen: =Screen1
+    Theme: =PowerAppsTheme

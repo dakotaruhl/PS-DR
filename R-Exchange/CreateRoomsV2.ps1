@@ -10,6 +10,8 @@
 # Example:
 # .\R-Exchange\CreateRoomsV2.ps1 -WhatIf
 
+JC Post Oak
+
 #>
 
 
@@ -634,3 +636,28 @@ Set-DistributionGroup `
 
 Get-DistributionGroup -Identity "postoak3rooms@erock.com" |
     Format-List Name,DisplayName,Alias,PrimarySmtpAddress,EmailAddresses,RecipientTypeDetails
+
+
+$source = "owlrock@erock.com"
+$target = "JCPostOak@erock.com"
+
+# Retrieve source configuration
+$config = Get-CalendarProcessing -Identity $source
+
+# Apply booking and approval settings
+Set-CalendarProcessing -Identity $target `
+    -AutomateProcessing $config.AutomateProcessing `
+    -AllBookInPolicy $config.AllBookInPolicy `
+    -BookInPolicy "owlrocksg@erock.com" `
+    -AllRequestInPolicy $config.AllRequestInPolicy `
+    -RequestInPolicy $config.RequestInPolicy `
+    -AllRequestOutOfPolicy $config.AllRequestOutOfPolicy `
+    -RequestOutOfPolicy $config.RequestOutOfPolicy `
+    -ResourceDelegates @(
+        "HEvans@erock.com"
+        "AMiddleton@erock.com"
+        "Tamaya@erock.com"
+        "JRohrbaugh@erock.com"
+    ) `
+    -ForwardRequestsToDelegates $config.ForwardRequestsToDelegates `
+    -TentativePendingApproval $config.TentativePendingApproval

@@ -1,0 +1,9 @@
+App:
+  Properties:
+    Theme: =PowerAppsTheme
+    StartScreen: =Screen1
+    OnStart: |-
+      =Set(varSearchTerm, "");
+      Set(varRepositoryStatus, "Loading repository");
+      Set(varRepositoryError, "");
+      Set(varUploadStatus, "");

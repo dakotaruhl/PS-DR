@@ -1,0 +1,836 @@
+Screens:
+  scrTableReadOnly:
+    Properties:
+      Fill: =nfTheme.Canvas
+      OnVisible: |-
+        =Set(gblThemeName, Coalesce(gblThemeName, "Light"));
+        nfSeedTblItems();
+        UpdateContext(
+            {
+                locTroSortBy: Coalesce(locTroSortBy, "Title"),
+                locTroSortDesc: Coalesce(locTroSortDesc, false),
+                locTroF1: false,
+                locTroF2: false,
+                locTroF3: false,
+                locTroF4: false
+            }
+        );
+        Reset(txtTroSearch);
+        Reset(drpTroCategory)
+        // SWAP: in galTroRows.Items replace colTblItems with your list, then delete nfSeedTblItems() above.
+        // INDEX these list columns: Title, ItemKey, StatusKey, CategoryKey, Owner, Amount, DueDate.
+        // The status chips are one equality each because StatusKey in (a table) does not delegate, and each sort
+        // column has its own literal SortByColumns because a column name held in a variable does not delegate.
+    Children:
+      - conTroRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =nfTheme.Canvas
+            Height: =Parent.Height
+            LayoutDirection: =LayoutDirection.Vertical
+            Width: =Parent.Width
+          Children:
+            - conTroGutter:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Center
+                  DropShadow: =DropShadow.None
+                  Fill: =nfTheme.Canvas
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =nfSpace.Lg
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingBottom: =If(nfIsDesktop, nfSpace.Xxl, nfSpace.Lg)
+                  PaddingLeft: =If(nfIsDesktop, nfSpace.Xxl, nfSpace.Lg)
+                  PaddingRight: =If(nfIsDesktop, nfSpace.Xxl, nfSpace.Lg)
+                  PaddingTop: =If(nfIsDesktop, nfSpace.Xxl, nfSpace.Lg)
+                  Width: =Parent.Width
+                Children:
+                  - conTroHead:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        DropShadow: =DropShadow.None
+                        Fill: =nfTheme.Transparent
+                        FillPortions: =0
+                        Height: =lblTroTitle.Height + lblTroSub.Height + Self.LayoutGap
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =nfSpace.Xs
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        Width: =Min(Parent.Width - If(nfIsMobile, 2 * nfSpace.Lg, 2 * nfSpace.Xxl), nfPageMaxW)
+                      Children:
+                        - lblTroTitle:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AutoHeight: =true
+                              Color: =nfTheme.TextStrong
+                              FontWeight: =FontWeight.Semibold
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              Size: =nfType.PageTitle
+                              Text: ="Contracts Exhibit"
+                              Wrap: =false
+                        - lblTroSub:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AutoHeight: =true
+                              Color: =nfTheme.TextMuted
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              Size: =nfType.Small
+                              Text: ="Sort by any header, search by title or item key, and filter by status and category. Select a row to open the item."
+                  - conTroCard:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        BorderColor: =nfTheme.Border
+                        BorderThickness: =nfSize.Border
+                        DropShadow: =DropShadow.None
+                        Fill: =nfTheme.Surface
+                        FillPortions: =0
+                        Height: |-
+                          =conTroToolbar.Height
+                          + conTroFilters.Height
+                          + If(conTroHeader.Visible, conTroHeader.Height, 0)
+                          + conTroBody.Height
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =nfRadius.Lg
+                        RadiusBottomRight: =nfRadius.Lg
+                        RadiusTopLeft: =nfRadius.Lg
+                        RadiusTopRight: =nfRadius.Lg
+                        Width: =Min(Parent.Width - If(nfIsMobile, 2 * nfSpace.Lg, 2 * nfSpace.Xxl), nfPageMaxW)
+                      Children:
+                        - conTroToolbar:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =nfTheme.Transparent
+                              FillPortions: =0
+                              Height: =nfSize.Row + 2 * nfSpace.Md
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =nfSpace.Md
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingBottom: =nfSpace.Md
+                              PaddingLeft: =nfSpace.Lg
+                              PaddingRight: =nfSpace.Lg
+                              PaddingTop: =nfSpace.Md
+                            Children:
+                              - txtTroSearch:
+                                  Control: ModernTextInput
+                                  Properties:
+                                    AccessibleLabel: ="Search by title or item key"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =Appearance.Outline
+                                    Color: =nfTheme.TextStrong
+                                    Fill: =nfTheme.Surface
+                                    FillPortions: =If(nfIsMobile, 1, 0)
+                                    Height: =nfSize.RowSm
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    Placeholder: ="Search title or item key"
+                                    Size: =nfType.Input
+                                    TriggerOutput: =TriggerOutput.Delayed
+                                    Type: =TextInputType.Search
+                              - lblTroCount:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    Align: =Align.Right
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Color: =nfTheme.TextMuted
+                                    FillPortions: =1
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    Size: =nfType.Small
+                                    Text: |-
+                                      =galTroRows.AllItemsCount
+                                      & If(IsBlank(Trim(txtTroSearch.Text)), " items loaded", " matching items loaded")
+                                    Visible: =!nfIsMobile
+                                    Wrap: =false
+                        - conTroFilters:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =nfTheme.Transparent
+                              FillPortions: =0
+                              Height: =nfSize.Row + nfSpace.Sm
+                              LayoutAlignItems: =LayoutAlignItems.Center
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =nfSpace.Sm
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              LayoutOverflowX: =LayoutOverflow.Scroll
+                              PaddingBottom: =nfSpace.Sm
+                              PaddingLeft: =nfSpace.Lg
+                              PaddingRight: =nfSpace.Lg
+                            Children:
+                              - lblTroFilterLabel:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Color: =nfTheme.TextMuted
+                                    FontWeight: =FontWeight.Semibold
+                                    Height: =nfSize.RowSm
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingTop: =0
+                                    Size: =nfType.Caption
+                                    Text: ="STATUS"
+                                    Width: =56
+                                    Wrap: =false
+                              - btnTroF1:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =If(locTroF1, ButtonAppearance.Primary, ButtonAppearance.Secondary)
+                                    Height: =nfSize.RowSm
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =UpdateContext({ locTroF1: !locTroF1 })
+                                    RadiusBottomLeft: =nfRadius.Pill
+                                    RadiusBottomRight: =nfRadius.Pill
+                                    RadiusTopLeft: =nfRadius.Pill
+                                    RadiusTopRight: =nfRadius.Pill
+                                    Size: =nfType.Small
+                                    Text: =LookUp(nfTblStatuses, StatusKey = "NotStarted").Title
+                                    Width: =nfTbl.ChipW
+                              - btnTroF2:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =If(locTroF2, ButtonAppearance.Primary, ButtonAppearance.Secondary)
+                                    Height: =nfSize.RowSm
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =UpdateContext({ locTroF2: !locTroF2 })
+                                    RadiusBottomLeft: =nfRadius.Pill
+                                    RadiusBottomRight: =nfRadius.Pill
+                                    RadiusTopLeft: =nfRadius.Pill
+                                    RadiusTopRight: =nfRadius.Pill
+                                    Size: =nfType.Small
+                                    Text: =LookUp(nfTblStatuses, StatusKey = "InProgress").Title
+                                    Width: =nfTbl.ChipW
+                              - btnTroF3:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =If(locTroF3, ButtonAppearance.Primary, ButtonAppearance.Secondary)
+                                    Height: =nfSize.RowSm
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =UpdateContext({ locTroF3: !locTroF3 })
+                                    RadiusBottomLeft: =nfRadius.Pill
+                                    RadiusBottomRight: =nfRadius.Pill
+                                    RadiusTopLeft: =nfRadius.Pill
+                                    RadiusTopRight: =nfRadius.Pill
+                                    Size: =nfType.Small
+                                    Text: =LookUp(nfTblStatuses, StatusKey = "OnHold").Title
+                                    Width: =nfTbl.ChipW
+                              - btnTroF4:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =If(locTroF4, ButtonAppearance.Primary, ButtonAppearance.Secondary)
+                                    Height: =nfSize.RowSm
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =UpdateContext({ locTroF4: !locTroF4 })
+                                    RadiusBottomLeft: =nfRadius.Pill
+                                    RadiusBottomRight: =nfRadius.Pill
+                                    RadiusTopLeft: =nfRadius.Pill
+                                    RadiusTopRight: =nfRadius.Pill
+                                    Size: =nfType.Small
+                                    Text: =LookUp(nfTblStatuses, StatusKey = "Completed").Title
+                                    Width: =nfTbl.ChipW
+                              - drpTroCategory:
+                                  Control: ModernDropdown
+                                  Properties:
+                                    AccessibleLabel: ="Filter by category"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =Appearance.Outline
+                                    Color: =nfTheme.TextStrong
+                                    Default: =LookUp(nfTblCategoryOptions, Key = "")
+                                    Fill: =nfTheme.Surface
+                                    Height: =nfSize.RowSm
+                                    ItemDisplayText: =ThisItem.Label
+                                    Items: =nfTblCategoryOptions
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    Size: =nfType.Input
+                                    Width: =nfTbl.CategoryW
+                              - btnTroClearFilters:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Clear all filters"
+                                    AlignInContainer: =AlignInContainer.Center
+                                    Appearance: =ButtonAppearance.Subtle
+                                    Height: =nfSize.RowSm
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =UpdateContext({ locTroF1: false, locTroF2: false, locTroF3: false, locTroF4: false });
+                                      Reset(drpTroCategory)
+                                    RadiusBottomLeft: =nfRadius.Md
+                                    RadiusBottomRight: =nfRadius.Md
+                                    RadiusTopLeft: =nfRadius.Md
+                                    RadiusTopRight: =nfRadius.Md
+                                    Size: =nfType.Small
+                                    Text: ="Clear filters"
+                                    Visible: =(locTroF1 || locTroF2 || locTroF3 || locTroF4) || !IsBlank(drpTroCategory.Selected.Key)
+                                    Width: =nfTbl.ChipW
+                        - conTroHeader:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =nfTheme.SurfaceAlt
+                              FillPortions: =0
+                              Height: =nfTbl.HeaderH
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =nfSpace.Md
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingLeft: =nfSpace.Lg
+                              PaddingRight: =nfSpace.Lg
+                              Visible: =!nfIsMobile
+                            Children:
+                              - conTroHName:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =nfTheme.Transparent
+                                    FillPortions: =3
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                  Children:
+                                    - lblTroHName:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Color: =If(locTroSortBy = "Title", nfTheme.Primary, nfTheme.TextMuted)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =Parent.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =nfType.Caption
+                                          Text: |-
+                                            ="ITEM"
+                                            & nfSortMark(locTroSortBy = "Title", locTroSortDesc)
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                    - btnTroHName:
+                                        Control: Classic/Button
+                                        Properties:
+                                          BorderThickness: =0
+                                          Fill: =nfTheme.Transparent
+                                          FocusedBorderColor: =nfTheme.Primary
+                                          FocusedBorderThickness: =nfSize.FocusRing
+                                          Height: =Parent.Height
+                                          HoverFill: =nfTheme.Transparent
+                                          OnSelect: |-
+                                            =If(
+                                                locTroSortBy = "Title",
+                                                UpdateContext({ locTroSortDesc: !locTroSortDesc }),
+                                                UpdateContext({ locTroSortBy: "Title", locTroSortDesc: false })
+                                            )
+                                          PressedFill: =nfTheme.Transparent
+                                          Text: =""
+                                          Tooltip: ="Sort by item title"
+                                          Width: =Parent.Width
+                              - conTroHOwner:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =nfTheme.Transparent
+                                    FillPortions: =2
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    Visible: =nfIsDesktop
+                                  Children:
+                                    - lblTroHOwner:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Color: =If(locTroSortBy = "Owner", nfTheme.Primary, nfTheme.TextMuted)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =Parent.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =nfType.Caption
+                                          Text: |-
+                                            ="OWNER"
+                                            & nfSortMark(locTroSortBy = "Owner", locTroSortDesc)
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                    - btnTroHOwner:
+                                        Control: Classic/Button
+                                        Properties:
+                                          BorderThickness: =0
+                                          Fill: =nfTheme.Transparent
+                                          FocusedBorderColor: =nfTheme.Primary
+                                          FocusedBorderThickness: =nfSize.FocusRing
+                                          Height: =Parent.Height
+                                          HoverFill: =nfTheme.Transparent
+                                          OnSelect: |-
+                                            =If(
+                                                locTroSortBy = "Owner",
+                                                UpdateContext({ locTroSortDesc: !locTroSortDesc }),
+                                                UpdateContext({ locTroSortBy: "Owner", locTroSortDesc: false })
+                                            )
+                                          PressedFill: =nfTheme.Transparent
+                                          Text: =""
+                                          Tooltip: ="Sort by owner"
+                                          Width: =Parent.Width
+                              - lblTroHCategory:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Color: =nfTheme.TextMuted
+                                    FillPortions: =2
+                                    FontWeight: =FontWeight.Semibold
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    Size: =nfType.Caption
+                                    Text: ="CATEGORY"
+                                    Visible: =nfIsDesktop
+                                    Wrap: =false
+                              - conTroHStatus:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =nfTheme.Transparent
+                                    FillPortions: =0
+                                    Height: =nfTbl.HeaderH
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    Width: =nfTbl.StatusW
+                                  Children:
+                                    - lblTroHStatus:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Color: =If(locTroSortBy = "StatusKey", nfTheme.Primary, nfTheme.TextMuted)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =Parent.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =nfType.Caption
+                                          Text: |-
+                                            ="STATUS"
+                                            & nfSortMark(locTroSortBy = "StatusKey", locTroSortDesc)
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                    - btnTroHStatus:
+                                        Control: Classic/Button
+                                        Properties:
+                                          BorderThickness: =0
+                                          Fill: =nfTheme.Transparent
+                                          FocusedBorderColor: =nfTheme.Primary
+                                          FocusedBorderThickness: =nfSize.FocusRing
+                                          Height: =Parent.Height
+                                          HoverFill: =nfTheme.Transparent
+                                          OnSelect: |-
+                                            =If(
+                                                locTroSortBy = "StatusKey",
+                                                UpdateContext({ locTroSortDesc: !locTroSortDesc }),
+                                                UpdateContext({ locTroSortBy: "StatusKey", locTroSortDesc: false })
+                                            )
+                                          PressedFill: =nfTheme.Transparent
+                                          Text: =""
+                                          Tooltip: ="Sort by status"
+                                          Width: =Parent.Width
+                              - conTroHAmount:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =nfTheme.Transparent
+                                    FillPortions: =1.5
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    Visible: =!nfIsMobile
+                                  Children:
+                                    - lblTroHAmount:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Align: =Align.Right
+                                          Color: =If(locTroSortBy = "Amount", nfTheme.Primary, nfTheme.TextMuted)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =Parent.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =nfType.Caption
+                                          Text: |-
+                                            ="AMOUNT"
+                                            & nfSortMark(locTroSortBy = "Amount", locTroSortDesc)
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                    - btnTroHAmount:
+                                        Control: Classic/Button
+                                        Properties:
+                                          BorderThickness: =0
+                                          Fill: =nfTheme.Transparent
+                                          FocusedBorderColor: =nfTheme.Primary
+                                          FocusedBorderThickness: =nfSize.FocusRing
+                                          Height: =Parent.Height
+                                          HoverFill: =nfTheme.Transparent
+                                          OnSelect: |-
+                                            =If(
+                                                locTroSortBy = "Amount",
+                                                UpdateContext({ locTroSortDesc: !locTroSortDesc }),
+                                                UpdateContext({ locTroSortBy: "Amount", locTroSortDesc: true })
+                                            )
+                                          PressedFill: =nfTheme.Transparent
+                                          Text: =""
+                                          Tooltip: ="Sort by amount"
+                                          Width: =Parent.Width
+                              - conTroHDue:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =nfTheme.Transparent
+                                    FillPortions: =1.5
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    Visible: =!nfIsMobile
+                                  Children:
+                                    - lblTroHDue:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Color: =If(locTroSortBy = "DueDate", nfTheme.Primary, nfTheme.TextMuted)
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =Parent.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =nfType.Caption
+                                          Text: |-
+                                            ="DUE"
+                                            & nfSortMark(locTroSortBy = "DueDate", locTroSortDesc)
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                    - btnTroHDue:
+                                        Control: Classic/Button
+                                        Properties:
+                                          BorderThickness: =0
+                                          Fill: =nfTheme.Transparent
+                                          FocusedBorderColor: =nfTheme.Primary
+                                          FocusedBorderThickness: =nfSize.FocusRing
+                                          Height: =Parent.Height
+                                          HoverFill: =nfTheme.Transparent
+                                          OnSelect: |-
+                                            =If(
+                                                locTroSortBy = "DueDate",
+                                                UpdateContext({ locTroSortDesc: !locTroSortDesc }),
+                                                UpdateContext({ locTroSortBy: "DueDate", locTroSortDesc: false })
+                                            )
+                                          PressedFill: =nfTheme.Transparent
+                                          Text: =""
+                                          Tooltip: ="Sort by due date"
+                                          Width: =Parent.Width
+                        - conTroBody:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =nfTheme.Transparent
+                              FillPortions: =0
+                              Height: =nfTbl.RowH * nfTbl.Rows
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                            Children:
+                              - galTroRows:
+                                  Control: Gallery
+                                  Variant: Vertical
+                                  Properties:
+                                    AccessibleLabel: ="Items"
+                                    Fill: =nfTheme.Transparent
+                                    FocusedBorderColor: =nfTheme.Primary
+                                    FocusedBorderThickness: =nfSize.FocusRing
+                                    Height: =Parent.Height
+                                    Items: |-
+                                      =With(
+                                          {
+                                              cat: drpTroCategory.Selected.Key,
+                                              ord: If(locTroSortDesc, SortOrder.Descending, SortOrder.Ascending)
+                                          },
+                                          With(
+                                              {
+                                                  base: Filter(
+                                                      colTblItems,
+                                                      (
+                                                          !(locTroF1 || locTroF2 || locTroF3 || locTroF4)
+                                                          || (StatusKey = "NotStarted" && locTroF1)
+                                                          || (StatusKey = "InProgress" && locTroF2)
+                                                          || (StatusKey = "OnHold" && locTroF3)
+                                                          || (StatusKey = "Completed" && locTroF4)
+                                                      ),
+                                                      StartsWith(Title, Trim(txtTroSearch.Text)) || StartsWith(ItemKey, Trim(txtTroSearch.Text))
+                                                  )
+                                              },
+                                              With(
+                                                  { src: If(IsBlank(cat), base, Filter(base, CategoryKey = cat)) },
+                                                  Switch(
+                                                      locTroSortBy,
+                                                      "Owner", SortByColumns(src, "Owner", ord),
+                                                      "StatusKey", SortByColumns(src, "StatusKey", ord),
+                                                      "Amount", SortByColumns(src, "Amount", ord),
+                                                      "DueDate", SortByColumns(src, "DueDate", ord),
+                                                      SortByColumns(src, "Title", ord)
+                                                  )
+                                              )
+                                          )
+                                      )
+                                    TemplatePadding: =0
+                                    TemplateSize: =nfTbl.RowH
+                                    Width: =Parent.Width
+                                  Children:
+                                    - conTroRow:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Fill: =nfTheme.Transparent
+                                          Height: =Parent.TemplateHeight - nfSize.Border
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =nfSpace.Md
+                                          PaddingLeft: =nfSpace.Lg
+                                          PaddingRight: =nfSpace.Lg
+                                          Width: =Parent.TemplateWidth
+                                        Children:
+                                          - lblTroName:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfTheme.TextStrong
+                                                FillPortions: =3
+                                                FontWeight: =FontWeight.Semibold
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                Size: =nfType.Body
+                                                Text: =ThisItem.Title
+                                                Wrap: =false
+                                          - lblTroOwner:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfTheme.TextBody
+                                                FillPortions: =2
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                Size: =nfType.Small
+                                                Text: =ThisItem.Owner
+                                                Visible: =nfIsDesktop
+                                                Wrap: =false
+                                          - lblTroCategory:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfTheme.TextBody
+                                                FillPortions: =2
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                Size: =nfType.Small
+                                                Text: =LookUp(nfTblCategories, ConfigKey = ThisItem.CategoryKey).Title
+                                                Visible: =nfIsDesktop
+                                                Wrap: =false
+                                          - conTroStatusCell:
+                                              Control: GroupContainer
+                                              Variant: ManualLayout
+                                              Properties:
+                                                DropShadow: =DropShadow.None
+                                                Fill: =nfTheme.Transparent
+                                                FillPortions: =0
+                                                Height: =nfTbl.RowH - nfSize.Border
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                Width: =nfTbl.StatusW
+                                              Children:
+                                                - conTroPill:
+                                                    Control: GroupContainer
+                                                    Variant: ManualLayout
+                                                    Properties:
+                                                      DropShadow: =DropShadow.None
+                                                      Fill: =LookUp(nfTblStatuses, StatusKey = ThisItem.StatusKey).Fill
+                                                      Height: =nfTbl.PillH
+                                                      RadiusBottomLeft: =nfRadius.Pill
+                                                      RadiusBottomRight: =nfRadius.Pill
+                                                      RadiusTopLeft: =nfRadius.Pill
+                                                      RadiusTopRight: =nfRadius.Pill
+                                                      Width: =nfTbl.PillW
+                                                      Y: =nfTbl.PillY
+                                                    Children:
+                                                      - lblTroPill:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            AccessibleLabel: ="Status " & Self.Text
+                                                            Align: =Align.Center
+                                                            Color: =LookUp(nfTblStatuses, StatusKey = ThisItem.StatusKey).Ink
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Height: =Parent.Height
+                                                            PaddingBottom: =0
+                                                            PaddingTop: =0
+                                                            Size: =nfType.Micro
+                                                            Text: =Coalesce(LookUp(nfTblStatuses, StatusKey = ThisItem.StatusKey).Title, ThisItem.StatusKey)
+                                                            Width: =Parent.Width
+                                                            Wrap: =false
+                                          - lblTroAmount:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Align: =Align.Right
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfTheme.TextBody
+                                                FillPortions: =1.5
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                Size: =nfType.Small
+                                                Text: =If(IsBlank(ThisItem.Amount), "", nfMoney(ThisItem.Amount))
+                                                Visible: =!nfIsMobile
+                                                Wrap: =false
+                                          - lblTroDue:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =If(ThisItem.StatusKey <> "Completed" && ThisItem.DueDate < Today(), nfTheme.DangerText, nfTheme.TextBody)
+                                                FillPortions: =1.5
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                Size: =nfType.Small
+                                                Text: =If(IsBlank(ThisItem.DueDate), "", nfDay(ThisItem.DueDate))
+                                                Visible: =!nfIsMobile
+                                                Wrap: =false
+                                    - conTroRowRule:
+                                        Control: GroupContainer
+                                        Variant: ManualLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Fill: =nfTheme.Divider
+                                          Height: =nfSize.Border
+                                          Width: =Parent.TemplateWidth
+                                          Y: =Parent.TemplateHeight - nfSize.Border
+                                    - btnTroRowOpen:
+                                        Control: Classic/Button
+                                        Properties:
+                                          BorderThickness: =0
+                                          Fill: =nfTheme.Transparent
+                                          FocusedBorderColor: =nfTheme.Primary
+                                          FocusedBorderThickness: =nfSize.FocusRing
+                                          Height: =Parent.TemplateHeight
+                                          HoverFill: =nfTheme.Transparent
+                                          OnSelect: =Notify("Open " & ThisItem.ItemKey & ". Point this at your details screen.", NotificationType.Information)
+                                          PressedFill: =nfTheme.Transparent
+                                          Text: =""
+                                          Tooltip: |-
+                                            ="Open "
+                                            & ThisItem.ItemKey
+                                          Width: =Parent.TemplateWidth
+                              - conTroEmpty:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =nfTheme.Surface
+                                    Height: =Parent.Height
+                                    Visible: =IsEmpty(galTroRows.AllItems)
+                                    Width: =Parent.Width
+                                  Children:
+                                    - lblTroEmptyTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Align: =Align.Center
+                                          Color: =nfTheme.TextStrong
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =nfSize.Row
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =nfType.CardTitle
+                                          Text: =If(btnTroClearFilters.Visible || !IsBlank(Trim(txtTroSearch.Text)), "No items match", "No items yet")
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                          Y: =(Parent.Height - 2 * nfSize.Row - nfSize.RowSm) / 2
+                                    - lblTroEmptyBody:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Align: =Align.Center
+                                          Color: =nfTheme.TextMuted
+                                          Height: =nfSize.Row
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =nfType.Small
+                                          Text: |-
+                                            =If(
+                                                !IsBlank(Trim(txtTroSearch.Text)),
+                                                "Nothing starts with " & Char(34) & Trim(txtTroSearch.Text) & Char(34) & ". Titles and item keys are matched from the start"
+                                                & If(btnTroClearFilters.Visible, ", within the selected filters.", "."),
+                                                btnTroClearFilters.Visible,
+                                                "No item has the selected status and category.",
+                                                "Items appear here once one is created."
+                                            )
+                                          VerticalAlign: =VerticalAlign.Top
+                                          Width: =Parent.Width
+                                          Y: =lblTroEmptyTitle.Y + lblTroEmptyTitle.Height
+                                    - btnTroEmptyClear:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: ="Clear the search and filters"
+                                          Appearance: =ButtonAppearance.Secondary
+                                          Height: =nfSize.RowSm
+                                          OnSelect: |-
+                                            =UpdateContext({ locTroF1: false, locTroF2: false, locTroF3: false, locTroF4: false });
+                                            Reset(drpTroCategory);
+                                            Reset(txtTroSearch)
+                                          RadiusBottomLeft: =nfRadius.Md
+                                          RadiusBottomRight: =nfRadius.Md
+                                          RadiusTopLeft: =nfRadius.Md
+                                          RadiusTopRight: =nfRadius.Md
+                                          Size: =nfType.Small
+                                          Text: ="Clear search and filters"
+                                          Visible: =btnTroClearFilters.Visible || !IsBlank(Trim(txtTroSearch.Text))
+                                          Width: =192
+                                          X: =(Parent.Width - Self.Width) / 2
+                                          Y: =lblTroEmptyBody.Y + lblTroEmptyBody.Height

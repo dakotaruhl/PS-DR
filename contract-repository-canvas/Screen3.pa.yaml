@@ -1,0 +1,187 @@
+Screens:
+  Screen3:
+    Properties:
+      Fill: =RGBA(250, 250, 249, 1)
+      OnVisible: |-
+        =Set(varUploadStatus, "")
+    Children:
+      - conUploadShell:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutJustifyContent: =LayoutJustifyContent.Start
+            LayoutGap: =24
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            PaddingTop: =24
+            PaddingBottom: =24
+            PaddingLeft: =32
+            PaddingRight: =32
+            Width: =Parent.Width
+            Height: =Parent.Height
+            EnableChildFocus: =true
+            DropShadow: =DropShadow.None
+          Children:
+            - conUploadChrome:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutJustifyContent: =LayoutJustifyContent.SpaceBetween
+                  LayoutGap: =16
+                  LayoutMinHeight: =64
+                  FillPortions: =0
+                  Width: =Parent.Width
+                Children:
+                  - conUploadChromeTitle:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutAlignItems: =LayoutAlignItems.Start
+                        LayoutGap: =4
+                        FillPortions: =1
+                        Width: =Parent.Width
+                      Children:
+                        - conUploadAppName:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Contract Repository"
+                              Size: =16
+                              FontWeight: =FontWeight.Semibold
+                              Height: =28
+                              Width: =Parent.Width
+                              AccessibleLabel: ="Application name"
+                        - conUploadHeading:
+                            Control: ModernText
+                            Properties:
+                              Text: ="Upload document"
+                              Size: =28
+                              FontWeight: =FontWeight.Bold
+                              Height: =40
+                              Width: =Parent.Width
+                              AccessibleLabel: ="Upload document heading"
+                  - conUploadBack:
+                      Control: ModernButton
+                      Properties:
+                        Text: ="Back to Repository"
+                        AccessibleLabel: ="Back to Repository"
+                        Appearance: =ButtonAppearance.Outline
+                        Layout: =ButtonLayout.TextOnly
+                        Height: =48
+                        Width: =200
+                        OnSelect: =Navigate(Screen1, ScreenTransition.None)
+                        Tooltip: ="Return to the repository without submitting"
+            - conUploadContext:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutJustifyContent: =LayoutJustifyContent.Start
+                  LayoutGap: =16
+                  FillPortions: =0
+                  LayoutMinHeight: =400
+                  Width: =Parent.Width
+                Children:
+                  - conUploadContextTitle:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Select a document"
+                        Size: =20
+                        FontWeight: =FontWeight.Semibold
+                        Height: =32
+                        Width: =Parent.Width
+                        AccessibleLabel: ="Document selection section"
+                  - conUploadContextHelp:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Choose one local file. The standard SharePoint source is Contract Exhibits. No additional metadata field is shown because no editable or required metadata field beyond the verified source schema has been approved."
+                        Size: =14
+                        AutoHeight: =true
+                        Height: =48
+                        Width: =Parent.Width
+                        Wrap: =true
+                        AccessibleLabel: ="Upload instructions and metadata limitation"
+                  - conUploadFiles:
+                      Control: ModernAttachments
+                      Properties:
+                        AccessibleLabel: ="Document file to upload"
+                        DropZoneText: ="Drag and drop one document here or click to browse"
+                        NoAttachmentsText: ="No document selected"
+                        MaxAttachments: =1
+                        MaxAttachmentSize: =10
+                        AcceptedFileTypes: =[]
+                        Height: =280
+                        Width: =Parent.Width
+                        AlignInContainer: =AlignInContainer.Stretch
+                        Fill: =RGBA(255, 255, 255, 1)
+                  - conUploadActions:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutJustifyContent: =LayoutJustifyContent.Start
+                        LayoutGap: =16
+                        FillPortions: =0
+                        Width: =Parent.Width
+                      Children:
+                        - conUploadSubmit:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Submit upload"
+                              AccessibleLabel: ="Submit document upload"
+                              Appearance: =ButtonAppearance.Primary
+                              Layout: =ButtonLayout.TextOnly
+                              Height: =48
+                              Width: =200
+                              DisplayMode: =If(conUploadFiles.IsUploading, DisplayMode.Disabled, DisplayMode.Edit)
+                              OnSelect: |-
+                                =If(
+                                    CountRows(conUploadFiles.Attachments) = 0,
+                                    Set(varUploadStatus, "Error: Select a document before submitting. No storage change was made."),
+                                    Set(varUploadStatus, "Limitation: The connected Contract Exhibits source is writable, but this Canvas session does not expose a verified SharePoint file-create operation for ModernAttachments. The file was not submitted and storage is not claimed. No Premium alternative was invoked.")
+                                )
+                        - conUploadCancel:
+                            Control: ModernButton
+                            Properties:
+                              Text: ="Cancel"
+                              AccessibleLabel: ="Cancel upload and return to Repository"
+                              Appearance: =ButtonAppearance.Subtle
+                              Layout: =ButtonLayout.TextOnly
+                              Height: =48
+                              Width: =140
+                              OnSelect: =Navigate(Screen1, ScreenTransition.None)
+            - conUploadStatusRegion:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutGap: =8
+                  FillPortions: =1
+                  Width: =Parent.Width
+                Children:
+                  - conUploadStatusLabel:
+                      Control: ModernText
+                      Properties:
+                        Text: ="Upload status"
+                        Size: =16
+                        FontWeight: =FontWeight.Semibold
+                        Height: =28
+                        Width: =Parent.Width
+                        AccessibleLabel: ="Upload status heading"
+                  - conUploadStatus:
+                      Control: ModernText
+                      Properties:
+                        Text: |-
+                          =If(IsBlank(varUploadStatus), "Ready: select one document. The file is not stored until a verified SharePoint response confirms the operation.", varUploadStatus)
+                        Size: =14
+                        AutoHeight: =true
+                        Height: =72
+                        Width: =Parent.Width
+                        Wrap: =true
+                        AccessibleLabel: ="Upload result and limitation status"

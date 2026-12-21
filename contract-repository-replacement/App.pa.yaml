@@ -1,0 +1,242 @@
+App:
+  Properties:
+    Formulas: |+
+      =// TABLE PATTERNS: shared formulas. Paste this block once into App > Formulas; every pattern screen reads it.
+      // Colours, spacing and type are plain tokens: change a value here and every screen follows.
+
+      // LIBRARY TOKENS. This block is the same in every template that uses it: an app with several
+      // templates pastes it once. Colours have a Light and a Dark set with the same keys; nfTheme is the
+      // one in use, and every control reads nfTheme.<Key>.
+      // To switch theme at runtime: Set(gblThemeName, "Dark") or Set(gblThemeName, "Light").
+
+      nfColor = {
+          Light: {
+              Primary:           RGBA(37,  99, 235, 1),
+              OnPrimary:         RGBA(255, 255, 255, 1),
+              PrimarySoft:       RGBA(239, 246, 255, 1),
+              PrimaryTint:       RGBA(37,  99, 235, 0.1),
+              PrimaryTintStrong: RGBA(37,  99, 235, 0.16),
+              Canvas:            RGBA(248, 250, 252, 1),
+              Surface:           RGBA(255, 255, 255, 1),
+              SurfaceAlt:        RGBA(241, 245, 249, 1),
+              NavSurface:        RGBA(13,  17,  23, 1),
+              Overlay:           RGBA(0,    0,   0, 0.5),
+              TextStrong:        RGBA(30,  41,  59, 1),
+              TextBody:          RGBA(71,  85, 105, 1),
+              TextMuted:         RGBA(100, 116, 139, 1),
+              TextFaint:         RGBA(148, 163, 184, 1),
+              Border:            RGBA(226, 232, 240, 1),
+              BorderStrong:      RGBA(203, 213, 225, 1),
+              Divider:           RGBA(241, 245, 249, 1),
+              SuccessFill:       RGBA(220, 252, 231, 1),
+              SuccessText:       RGBA(21,  128,  61, 1),
+              SuccessSolid:      RGBA(22,  163,  74, 1),
+              SuccessTrack:      RGBA(187, 247, 208, 1),
+              InfoFill:          RGBA(219, 234, 254, 1),
+              InfoText:          RGBA(29,   78, 216, 1),
+              InfoTrack:         RGBA(191, 219, 254, 1),
+              WarnFill:          RGBA(254, 243, 199, 1),
+              WarnText:          RGBA(180,  83,   9, 1),
+              DangerFill:        RGBA(254, 226, 226, 1),
+              DangerText:        RGBA(185,  28,  28, 1),
+              DangerSolid:       RGBA(239,  68,  68, 1),
+              NeutralFill:       RGBA(241, 245, 249, 1),
+              NeutralText:       RGBA(71,  85, 105, 1),
+              PrimaryHex:        "2563EB",
+              TextFaintHex:      "94A3B8",
+              Transparent:       RGBA(0, 0, 0, 0)
+          },
+          Dark: {
+              Primary:           RGBA(59, 130, 246, 1),
+              OnPrimary:         RGBA(255, 255, 255, 1),
+              PrimarySoft:       RGBA(23,  37,  84, 1),
+              PrimaryTint:       RGBA(59, 130, 246, 0.15),
+              PrimaryTintStrong: RGBA(59, 130, 246, 0.25),
+              Canvas:            RGBA(15,  23,  42, 1),
+              Surface:           RGBA(30,  41,  59, 1),
+              SurfaceAlt:        RGBA(41,  53,  72, 1),
+              NavSurface:        RGBA(13,  17,  23, 1),
+              Overlay:           RGBA(0,    0,   0, 0.6),
+              TextStrong:        RGBA(248, 250, 252, 1),
+              TextBody:          RGBA(203, 213, 225, 1),
+              TextMuted:         RGBA(148, 163, 184, 1),
+              TextFaint:         RGBA(100, 116, 139, 1),
+              Border:            RGBA(51,  65,  85, 1),
+              BorderStrong:      RGBA(71,  85, 105, 1),
+              Divider:           RGBA(41,  53,  72, 1),
+              SuccessFill:       RGBA(20,  83,  45, 1),
+              SuccessText:       RGBA(134, 239, 172, 1),
+              SuccessSolid:      RGBA(34,  197,  94, 1),
+              SuccessTrack:      RGBA(20,  83,  45, 1),
+              InfoFill:          RGBA(30,  58, 138, 1),
+              InfoText:          RGBA(147, 197, 253, 1),
+              InfoTrack:         RGBA(30,  58, 138, 1),
+              WarnFill:          RGBA(120,  53,  15, 1),
+              WarnText:          RGBA(252, 211,  77, 1),
+              DangerFill:        RGBA(127,  29,  29, 1),
+              DangerText:        RGBA(252, 165, 165, 1),
+              DangerSolid:       RGBA(248, 113, 113, 1),
+              NeutralFill:       RGBA(51,  65,  85, 1),
+              NeutralText:       RGBA(203, 213, 225, 1),
+              PrimaryHex:        "3B82F6",
+              TextFaintHex:      "64748B",
+              Transparent:       RGBA(0, 0, 0, 0)
+          }
+      };
+
+      nfIsDark = gblThemeName = "Dark";
+      nfTheme  = If(nfIsDark, nfColor.Dark, nfColor.Light);
+
+      nfIsMobile  = App.Width < 640;
+      nfIsDesktop = App.Width >= 1024;
+
+      nfType = {
+          PageTitle:   28,
+          CardTitle:   18,
+          Subhead:     16,
+          Body:        14,
+          Input:       16,   // 16 or more, or iOS zooms in on tap
+          Small:       13,
+          Caption:     12,
+          Micro:       11
+      };
+
+      nfSpace = {
+          Xxs: 2,
+          Xs:  4,
+          Sm:  8,
+          Md:  12,
+          Lg:  16,
+          Xl:  20,
+          Xxl: 24
+      };
+
+      nfSize = {
+          Border:    1,
+          FocusRing: 2,
+          Icon:     20,
+          IconLg:   24,
+          HitTarget: 36,
+          Touch:    44,
+          RowSm:    32,
+          Row:      40,
+          RowLg:    56
+      };
+
+      nfRadius = {
+          Sm:   6,
+          Md:   8,
+          Lg:   12,
+          Pill: 999
+      };
+
+      // END OF LIBRARY TOKENS.
+
+      // TABLE PATTERNS: everything below is this template's own.
+
+      nfPageMaxW  = 1200;
+
+      nfMoney(n: Number): Text = "$" & Text(n, "[$-en-US]#,##0");
+      nfDay(d: DateTime): Text = Text(d, "mmm d, yyyy");
+
+      // The arrow after a sortable column header: up or down on the sorted column, both ways on the others.
+      nfSortMark(active: Boolean, desc: Boolean): Text = If(active, If(desc, "  ↓", "  ↑"), "  ↕");
+
+      // Table sizes, shared so every pattern lines up.
+      nfTbl = {
+          HeaderH: 40,
+          RowH:    48,
+          Rows:    10,
+          PageSize: 10,
+          StatusW: 112,
+          EditStatusW: 152,
+          SelectW: 40,
+          BoxS:    18,
+          BoxX:    11,
+          BoxHeadY: 11,
+          BoxRowY: 15,
+          ChevY:   14,
+          PillW:   96,
+          PillH:   24,
+          PillY:   12,
+          CardPillY: 16,
+          ChipW:   112,
+          CategoryW: 200,
+          CardH:   128,
+          CardLineH: 22,
+          FieldLabelW: 140,
+          GroupCountW: 160,
+          GroupActionW: 72,
+          CompactRows: 5,
+          CompactRowH: 64
+      };
+
+      // THE SAMPLE DATA. Each screen reads colTblItems; replace it with your list (see the note on each screen).
+      // Status and category are stored as keys and shown through these two tables, so a label can change freely.
+      nfTblStatuses = Table(
+          { StatusKey: "NotStarted", Title: "Not Started", SortOrder: 1, Fill: nfTheme.NeutralFill, Ink: nfTheme.NeutralText },
+          { StatusKey: "InProgress", Title: "In Progress", SortOrder: 2, Fill: nfTheme.WarnFill,    Ink: nfTheme.WarnText },
+          { StatusKey: "OnHold",     Title: "On Hold",     SortOrder: 3, Fill: nfTheme.DangerFill,  Ink: nfTheme.DangerText },
+          { StatusKey: "Completed",  Title: "Completed",   SortOrder: 4, Fill: nfTheme.SuccessFill, Ink: nfTheme.SuccessText }
+      );
+      nfTblCategories = Table(
+          { ConfigKey: "Operations", Title: "Operations", SortOrder: 1 },
+          { ConfigKey: "Finance",    Title: "Finance",    SortOrder: 2 },
+          { ConfigKey: "Facilities", Title: "Facilities", SortOrder: 3 },
+          { ConfigKey: "Technology", Title: "Technology", SortOrder: 4 }
+      );
+      // The category dropdowns: "All categories" (a blank Key, which adds no condition to the query) then each category.
+      nfTblCategoryOptions = Ungroup(
+          Table(
+              { Rows: Table({ Key: "", Label: "All categories" }) },
+              { Rows: ForAll(Sort(nfTblCategories, SortOrder) As k, { Key: k.ConfigKey, Label: k.Title }) }
+          ),
+          Rows
+      );
+
+      // The cards and responsive patterns' sort menu. Each Key is one literal SortByColumns in the gallery.
+      nfCardSorts = Table(
+          { Key: "TitleAsc",    Label: "Title, A to Z" },
+          { Key: "TitleDesc",   Label: "Title, Z to A" },
+          { Key: "CreatedDesc", Label: "Newest first" },
+          { Key: "CreatedAsc",  Label: "Oldest first" },
+          { Key: "DueAsc",      Label: "Due soonest" },
+          { Key: "AmountDesc",  Label: "Largest amount" }
+      );
+
+      // The compact lists pattern's views.
+      nfCompactViews = Table(
+          { Key: "Newest",  Label: "Newest items" },
+          { Key: "DueSoon", Label: "Due soonest" },
+          { Key: "Overdue", Label: "Overdue" }
+      );
+
+      // Sixty sample rows, made once. Delete this and the nfSeedTblItems() call in each screen's OnVisible once the
+      // screens read your list.
+      nfSeedTblItems(): Void = {
+          If(
+              IsEmpty(colTblItems),
+              ClearCollect(
+                  colTblItems,
+                  ForAll(
+                      Sequence(60) As n,
+                      {
+                          Title:
+                              Index(["Atlas", "Beacon", "Cedar", "Delta", "Ember", "Falcon", "Granite", "Harbor", "Iris", "Juniper", "Keystone", "Lumen"], Mod(n.Value - 1, 12) + 1).Value
+                              & " "
+                              & Index(["review", "renewal", "rollout", "audit", "upgrade"], Mod(n.Value - 1, 5) + 1).Value,
+                          ItemKey: "ITM-" & Text(n.Value, "0000"),
+                          Owner: Index(["Alex Morgan", "Sam Rivera", "Jordan Lee", "Taylor Brooks", "Casey Kim", "Riley Chen"], Mod(n.Value * 7, 6) + 1).Value,
+                          OwnerEmail: "owner" & Mod(n.Value * 7, 6) & "@example.com",
+                          StatusKey: Index(["NotStarted", "InProgress", "OnHold", "Completed"], Mod(n.Value * 3, 4) + 1).Value,
+                          CategoryKey: Index(["Operations", "Finance", "Facilities", "Technology"], Mod(n.Value, 4) + 1).Value,
+                          PriorityKey: Index(["High", "Medium", "Low"], Mod(n.Value * 5, 3) + 1).Value,
+                          Amount: 250 * Mod(n.Value * 37, 40) + 500,
+                          DueDate: DateAdd(Today(), Mod(n.Value * 11, 90) - 30, TimeUnit.Days),
+                          Created: DateAdd(Now(), -n.Value * 7, TimeUnit.Hours)
+                      }
+                  )
+              )
+          )
+      };
+    Theme: =PowerAppsTheme

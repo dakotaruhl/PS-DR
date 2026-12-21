@@ -1,0 +1,1268 @@
+Screens:
+  scrTableReadOnly:
+    Properties:
+      Fill: =nfTheme.Canvas
+      OnVisible: |-
+        =Set(gblThemeName, Coalesce(gblThemeName, "Light"));
+        UpdateContext(
+            {
+                locTroSortBy: If(locTroSortBy = "Modified", "Modified", "Title"),
+                locTroSortDesc: Coalesce(locTroSortDesc, false),
+                locCexQuery: "",
+                locCexOffset: 0,
+                locCexRows: FirstN(Table({Title: "", Filename: "", Path: "", LastModifiedTime: "", ListId: ""}), 0),
+                locCexStatus: "Browse",
+                locCexHasMore: false,
+                locCexLimitReached: false,
+                locCexMessage: "",
+                locCexBrowseError: false,
+                locCexPending: false,
+                locCexRequestOffset: 0,
+                locCexGeneration: Coalesce(locCexGeneration, 0) + 1,
+                locCexDetailsVisible: false,
+                locCexSelectedMode: "",
+                locCexSelectedId: Blank(),
+                locCexSelectedPath: "",
+                locCexSelectedName: "",
+                locCexSelectedTitle: "",
+                locCexSelectedTarget: "",
+                locCexSelectedModified: "",
+                locCexSelectedKind: ""
+            }
+        );
+        Reset(txtTroSearch);
+        IfError(
+            Refresh('Contract Exhibits'),
+            UpdateContext({locCexBrowseError: true, locCexMessage: "Unable to load Contract Exhibits. Check your connection and try again."})
+        )
+    Children:
+      - conTroRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =nfTheme.Canvas
+            Height: =Parent.Height
+            LayoutDirection: =LayoutDirection.Vertical
+            Width: =Parent.Width
+          Children:
+            - conTroGutter:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  AlignInContainer: =AlignInContainer.Center
+                  DropShadow: =DropShadow.None
+                  Fill: =nfTheme.Canvas
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =nfSpace.Lg
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  LayoutOverflowY: =LayoutOverflow.Scroll
+                  PaddingBottom: =If(nfIsDesktop, nfSpace.Xxl, nfSpace.Lg)
+                  PaddingLeft: =If(nfIsDesktop, nfSpace.Xxl, nfSpace.Lg)
+                  PaddingRight: =If(nfIsDesktop, nfSpace.Xxl, nfSpace.Lg)
+                  PaddingTop: =If(nfIsDesktop, nfSpace.Xxl, nfSpace.Lg)
+                  Width: =Parent.Width
+                Children:
+                  - conTroHead:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        DropShadow: =DropShadow.None
+                        Fill: =nfTheme.Transparent
+                        FillPortions: =0
+                        Height: =lblTroTitle.Height + lblTroSub.Height + Self.LayoutGap
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =nfSpace.Xs
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        Width: =Min(Parent.Width - If(nfIsMobile, 2 * nfSpace.Lg, 2 * nfSpace.Xxl), nfPageMaxW)
+                      Children:
+                        - lblTroTitle:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AutoHeight: =true
+                              Color: =nfTheme.TextStrong
+                              FontWeight: =FontWeight.Semibold
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              Size: =nfType.PageTitle
+                              Text: ="Contract Exhibits"
+                              Wrap: =false
+                        - lblTroSub:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AutoHeight: =true
+                              Color: =nfTheme.TextMuted
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              Size: =nfType.Small
+                              Text: ="Browse all library items or search indexed document text. Indexing may lag; scanned files may require OCR."
+                  - conTroCard:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        BorderColor: =nfTheme.Border
+                        BorderThickness: =nfSize.Border
+                        DropShadow: =DropShadow.None
+                        Fill: =nfTheme.Surface
+                        FillPortions: =0
+                        Height: |-
+                          =2 * nfSize.Border
+                          + conTroToolbar.Height
+                          + conTroFilters.Height
+                          + If(lblCexBrowseError.Visible, lblCexBrowseError.Height, 0)
+                          + If(conTroHeader.Visible, conTroHeader.Height, 0)
+                          + conTroBody.Height
+                          + If(conCexPaging.Visible, conCexPaging.Height, 0)
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =nfRadius.Lg
+                        RadiusBottomRight: =nfRadius.Lg
+                        RadiusTopLeft: =nfRadius.Lg
+                        RadiusTopRight: =nfRadius.Lg
+                        Width: =Min(Parent.Width - If(nfIsMobile, 2 * nfSpace.Lg, 2 * nfSpace.Xxl), nfPageMaxW)
+                      Children:
+                        - conTroToolbar:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =nfTheme.Transparent
+                              FillPortions: =0
+                              Height: =92
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =0
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingBottom: =nfSpace.Md
+                              PaddingLeft: =nfSpace.Lg
+                              PaddingRight: =nfSpace.Lg
+                              PaddingTop: =nfSpace.Md
+                            Children:
+                              - conCexSearchField:
+                                  Control: GroupContainer
+                                  Variant: AutoLayout
+                                  Properties:
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    DropShadow: =DropShadow.None
+                                    FillPortions: =0
+                                    Height: =68
+                                    LayoutAlignItems: =LayoutAlignItems.Stretch
+                                    LayoutDirection: =LayoutDirection.Vertical
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                  Children:
+                                    - lblCexSearchLabel:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Color: =nfTheme.TextBody
+                                          FillPortions: =0
+                                          Height: =24
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          PaddingBottom: =0
+                                          PaddingLeft: =0
+                                          PaddingRight: =0
+                                          PaddingTop: =0
+                                          Size: =nfType.Small
+                                          Text: ="Search document text"
+                                          Wrap: =false
+                                    - txtTroSearch:
+                                        Control: ModernTextInput
+                                        Properties:
+                                          AccessibleLabel: ="Search document text; all words in any order"
+                                          AlignInContainer: =AlignInContainer.Stretch
+                                          Appearance: =Appearance.Outline
+                                          Color: =nfTheme.TextStrong
+                                          Fill: =nfTheme.Surface
+                                          FillPortions: =0
+                                          Height: =44
+                                          LayoutMinHeight: =0
+                                          LayoutMinWidth: =0
+                                          Placeholder: ="Search document text (all words, any order)"
+                                          Size: =nfType.Input
+                                          TriggerOutput: =TriggerOutput.Keypress
+                                          Type: =TextInputType.Search
+                              - lblTroCount:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    Align: =Align.Right
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Color: =nfTheme.TextMuted
+                                    FillPortions: =1
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    Size: =nfType.Small
+                                    Text: =""
+                                    Visible: =false
+                                    Wrap: =false
+                        - conTroFilters:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =nfTheme.Transparent
+                              FillPortions: =0
+                              Height: =104
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =nfSpace.Sm
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingBottom: =nfSpace.Sm
+                              PaddingLeft: =nfSpace.Lg
+                              PaddingRight: =nfSpace.Lg
+                            Children:
+                              - btnCexSearch:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Search document text"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =ButtonAppearance.Primary
+                                    DisplayMode: =If(locCexStatus = "Loading", DisplayMode.Disabled, DisplayMode.Edit)
+                                    FillPortions: =0
+                                    Height: =44
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =If(
+                                          locCexPending || !IsBlank(Trim(txtTroSearch.Text)),
+                                          If(
+                                              !locCexPending,
+                                              UpdateContext({
+                                                  locCexQuery: txtTroSearch.Text,
+                                                  locCexOffset: 0,
+                                                  locCexRows: FirstN(Table({Title: "", Filename: "", Path: "", LastModifiedTime: "", ListId: ""}), 0),
+                                                  locCexHasMore: false,
+                                                  locCexLimitReached: false,
+                                                  locCexRequestOffset: 0
+                                              })
+                                          );
+                                          UpdateContext({
+                                              locCexStatus: "Loading", locCexMessage: "", locCexBrowseError: false,
+                                              locCexGeneration: locCexGeneration + 1,
+                                              locCexDetailsVisible: false, locCexSelectedMode: "",
+                                              locCexSelectedId: Blank(), locCexSelectedPath: "",
+                                              locCexSelectedName: "", locCexSelectedTitle: "", locCexSelectedTarget: "",
+                                              locCexSelectedModified: "", locCexSelectedKind: ""
+                                          });
+                                          With(
+                                              {requestedOffset: locCexRequestOffset, requestedQuery: locCexQuery, requestGeneration: locCexGeneration},
+                                              UpdateContext({locCexPending: false});
+                                              IfError(
+                                                  With(
+                                                      {reply: ContractExhibitsDocumentSearch.Run(requestedQuery, requestedOffset)},
+                                                      If(
+                                                          requestGeneration = locCexGeneration && requestedQuery = locCexQuery,
+                                                          If(
+                                                          Lower(reply.status) <> "ok",
+                                                          UpdateContext({locCexStatus: "Error", locCexMessage: Coalesce(reply.message, "Search failed. Try again.")}),
+                                                          If(
+                                                              Left(Trim(reply.results), 1) <> "[" || Right(Trim(reply.results), 1) <> "]",
+                                                              UpdateContext({locCexStatus: "Error", locCexMessage: "Search returned an invalid result payload."}),
+                                                              With(
+                                                                  {raw: Table(ParseJSON(reply.results))},
+                                                                  If(
+                                                                      CountRows(raw) > 25,
+                                                                      UpdateContext({locCexStatus: "Error", locCexMessage: "Search returned more than 25 rows; the page was not loaded."}),
+                                                                      With(
+                                                                          {
+                                                                              parsed: ForAll(
+                                                                                  raw As resultRow,
+                                                                                  With(
+                                                                                      {cells: Table(resultRow.Value.Cells.results)},
+                                                                                      {
+                                                                                          Title: Text(LookUp(cells As cell, Text(cell.Value.Key) = "Title").Value.Value),
+                                                                                          Filename: Text(LookUp(cells As cell, Text(cell.Value.Key) = "Filename").Value.Value),
+                                                                                          Path: Text(LookUp(cells As cell, Text(cell.Value.Key) = "Path").Value.Value),
+                                                                                          LastModifiedTime: Text(LookUp(cells As cell, Text(cell.Value.Key) = "LastModifiedTime").Value.Value),
+                                                                                          ListId: Text(LookUp(cells As cell, Text(cell.Value.Key) = "ListId").Value.Value),
+                                                                                          Valid:
+                                                                                              CountIf(cells As cell, Text(cell.Value.Key) = "Title") = 1 &&
+                                                                                              CountIf(cells As cell, Text(cell.Value.Key) = "Filename") = 1 &&
+                                                                                              CountIf(cells As cell, Text(cell.Value.Key) = "Path") = 1 &&
+                                                                                              CountIf(cells As cell, Text(cell.Value.Key) = "LastModifiedTime") = 1 &&
+                                                                                              CountIf(cells As cell, Text(cell.Value.Key) = "ListId") = 1 &&
+                                                                                              CountIf(cells As cell, Text(cell.Value.Key) = "Title" && ("Value" exactin ColumnNames(cell.Value))) = 1 &&
+                                                                                              CountIf(cells As cell, Text(cell.Value.Key) = "Filename" && ("Value" exactin ColumnNames(cell.Value))) = 1 &&
+                                                                                              CountIf(cells As cell, Text(cell.Value.Key) = "Path" && ("Value" exactin ColumnNames(cell.Value))) = 1 &&
+                                                                                              CountIf(cells As cell, Text(cell.Value.Key) = "LastModifiedTime" && ("Value" exactin ColumnNames(cell.Value))) = 1 &&
+                                                                                              CountIf(cells As cell, Text(cell.Value.Key) = "ListId" && ("Value" exactin ColumnNames(cell.Value))) = 1 &&
+                                                                                              !IsError(Text(LookUp(cells As cell, Text(cell.Value.Key) = "Title").Value.Value)) &&
+                                                                                              !IsError(Text(LookUp(cells As cell, Text(cell.Value.Key) = "Filename").Value.Value)) &&
+                                                                                              !IsError(Text(LookUp(cells As cell, Text(cell.Value.Key) = "Path").Value.Value)) &&
+                                                                                              !IsError(Text(LookUp(cells As cell, Text(cell.Value.Key) = "LastModifiedTime").Value.Value)) &&
+                                                                                              !IsError(Text(LookUp(cells As cell, Text(cell.Value.Key) = "ListId").Value.Value)) &&
+                                                                                              !IsBlank(Trim(Text(LookUp(cells As cell, Text(cell.Value.Key) = "Filename").Value.Value))) &&
+                                                                                              !IsBlank(Trim(Text(LookUp(cells As cell, Text(cell.Value.Key) = "Path").Value.Value)))
+                                                                                      }
+                                                                                  )
+                                                                              )
+                                                                          },
+                                                                          If(
+                                                                              CountIf(parsed, !Valid) > 0,
+                                                                              UpdateContext({locCexStatus: "Error", locCexMessage: "Search returned a malformed row; the page was not loaded."}),
+                                                                              UpdateContext({
+                                                                                  locCexRows: DropColumns(parsed, Valid),
+                                                                                  locCexOffset: requestedOffset,
+                                                                                  locCexHasMore: reply.hasMore,
+                                                                                  locCexLimitReached: reply.limitReached,
+                                                                                  locCexStatus: If(IsEmpty(parsed), "Empty", "Success"),
+                                                                                  locCexMessage: ""
+                                                                              })
+                                                                          )
+                                                                      )
+                                                                  )
+                                                              )
+                                                          )
+                                                          )
+                                                      )
+                                                  ),
+                                                  If(
+                                                      requestGeneration = locCexGeneration && requestedQuery = locCexQuery,
+                                                      UpdateContext({locCexStatus: "Error", locCexMessage: "Search could not be completed. Check the connection and try again."})
+                                                  )
+                                              )
+                                          ),
+                                          Notify("No search text was received. Enter a query and try again.", NotificationType.Error)
+                                      )
+                                    Text: ="Search"
+                                    Width: =Max(0, Parent.Width - 2 * nfSpace.Lg)
+                              - btnTroClearFilters:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =ButtonAppearance.Subtle
+                                    FillPortions: =0
+                                    Height: =44
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =Reset(txtTroSearch);
+                                      UpdateContext({
+                                          locCexQuery: "", locCexOffset: 0,
+                                          locCexRows: FirstN(Table({Title: "", Filename: "", Path: "", LastModifiedTime: "", ListId: ""}), 0),
+                                          locCexStatus: "Browse", locCexHasMore: false, locCexLimitReached: false,
+                                          locCexMessage: "", locCexBrowseError: false, locCexPending: false, locCexRequestOffset: 0,
+                                          locCexGeneration: locCexGeneration + 1, locCexDetailsVisible: false,
+                                          locCexSelectedMode: "", locCexSelectedId: Blank(), locCexSelectedPath: "",
+                                          locCexSelectedName: "", locCexSelectedTitle: "", locCexSelectedTarget: "", locCexSelectedModified: "", locCexSelectedKind: ""
+                                      });
+                                      IfError(
+                                          Refresh('Contract Exhibits'),
+                                          UpdateContext({locCexBrowseError: true, locCexMessage: "Unable to load Contract Exhibits. Check your connection and try again."})
+                                      )
+                                    RadiusBottomLeft: =nfRadius.Md
+                                    RadiusBottomRight: =nfRadius.Md
+                                    RadiusTopLeft: =nfRadius.Md
+                                    RadiusTopRight: =nfRadius.Md
+                                    Size: =nfType.Small
+                                    Text: =If(IsBlank(locCexQuery), "Refresh library", "Clear search")
+                                    Width: =Max(0, Parent.Width - 2 * nfSpace.Lg)
+                        - lblCexBrowseError:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AutoHeight: =true
+                              Color: =nfTheme.TextStrong
+                              FillPortions: =0
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingBottom: =8
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =8
+                              Size: =nfType.Small
+                              Text: ="Library refresh failed. Check your connection, then use Refresh library to retry."
+                              Visible: =locCexBrowseError
+                              Wrap: =true
+                        - conTroHeader:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =nfTheme.SurfaceAlt
+                              FillPortions: =0
+                              Height: =44
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Horizontal
+                              LayoutGap: =nfSpace.Md
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingLeft: =nfSpace.Lg
+                              PaddingRight: =nfSpace.Lg
+                              Visible: =true
+                            Children:
+                              - conTroHName:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =nfTheme.Transparent
+                                    FillPortions: =3
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                  Children:
+                                    - lblTroHName:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Color: =nfTheme.TextMuted
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =Parent.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =nfType.Caption
+                                          Text: ="ITEM"
+                                          Visible: =true
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                    - btnTroHName:
+                                        Control: Classic/Button
+                                        Properties:
+                                          BorderThickness: =0
+                                          Color: =nfTheme.TextStrong
+                                          Fill: =nfTheme.Transparent
+                                          FocusedBorderColor: =nfTheme.Primary
+                                          FocusedBorderThickness: =nfSize.FocusRing
+                                          Height: =Parent.Height
+                                          HoverFill: =nfTheme.Transparent
+                                          OnSelect: |-
+                                            =If(
+                                                locTroSortBy = "Title",
+                                                UpdateContext({ locTroSortDesc: !locTroSortDesc }),
+                                                UpdateContext({ locTroSortBy: "Title", locTroSortDesc: false })
+                                            )
+                                          PressedFill: =nfTheme.Transparent
+                                          Size: =nfType.Caption
+                                          Text: ="Title" & nfSortMark(locTroSortBy = "Title", locTroSortDesc)
+                                          Tooltip: ="Sort by item title"
+                                          Visible: =false
+                                          Width: =Parent.Width
+                              - conTroHOwner:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =nfTheme.Transparent
+                                    FillPortions: =2
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    Visible: =Parent.Width >= 938
+                                  Children:
+                                    - lblTroHOwner:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Color: =nfTheme.TextMuted
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =Parent.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =nfType.Caption
+                                          Text: ="OWNER"
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                              - lblTroHCategory:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Color: =nfTheme.TextMuted
+                                    FillPortions: =2
+                                    FontWeight: =FontWeight.Semibold
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    Size: =nfType.Caption
+                                    Text: ="CATEGORY"
+                                    Visible: =Parent.Width >= 938
+                                    Wrap: =false
+                              - conTroHStatus:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =nfTheme.Transparent
+                                    FillPortions: =0
+                                    Height: =44
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    Visible: =Parent.Width >= 938
+                                    Width: =100
+                                  Children:
+                                    - lblTroHStatus:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Color: =nfTheme.TextMuted
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =Parent.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =nfType.Caption
+                                          Text: ="STATUS"
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                              - conTroHAmount:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =nfTheme.Transparent
+                                    FillPortions: =1.5
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    Visible: =Parent.Width >= 938
+                                  Children:
+                                    - lblTroHAmount:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Align: =Align.Right
+                                          Color: =nfTheme.TextMuted
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =Parent.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =nfType.Caption
+                                          Text: ="AMOUNT"
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                              - lblCexHDue:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Color: =nfTheme.TextMuted
+                                    FillPortions: =1.5
+                                    FontWeight: =FontWeight.Semibold
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    Size: =nfType.Caption
+                                    Text: ="DUE"
+                                    Visible: =Parent.Width >= 938 && !IsBlank(locCexQuery)
+                                    Wrap: =false
+                              - conTroHDue:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =nfTheme.Transparent
+                                    FillPortions: =1.5
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    Visible: =Parent.Width >= 938
+                                  Children:
+                                    - lblTroHDue:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Color: =nfTheme.TextMuted
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =Parent.Height
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =nfType.Caption
+                                          Text: ="MODIFIED"
+                                          Visible: =true
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                    - btnTroHDue:
+                                        Control: Classic/Button
+                                        Properties:
+                                          BorderThickness: =0
+                                          Color: =nfTheme.TextStrong
+                                          Fill: =nfTheme.Transparent
+                                          FocusedBorderColor: =nfTheme.Primary
+                                          FocusedBorderThickness: =nfSize.FocusRing
+                                          Height: =Parent.Height
+                                          HoverFill: =nfTheme.Transparent
+                                          OnSelect: |-
+                                            =If(
+                                                locTroSortBy = "Modified",
+                                                UpdateContext({ locTroSortDesc: !locTroSortDesc }),
+                                                UpdateContext({ locTroSortBy: "Modified", locTroSortDesc: false })
+                                            )
+                                          PressedFill: =nfTheme.Transparent
+                                          Size: =nfType.Caption
+                                          Text: ="Modified" & nfSortMark(locTroSortBy = "Modified", locTroSortDesc)
+                                          Tooltip: ="Sort by modified date"
+                                          Visible: =false
+                                          Width: =Parent.Width
+                              - conCexHeaderAction:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =nfTheme.Transparent
+                                    FillPortions: =0
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    Width: =80
+                        - conTroBody:
+                            Control: GroupContainer
+                            Variant: ManualLayout
+                            Properties:
+                              DropShadow: =DropShadow.None
+                              Fill: =nfTheme.Transparent
+                              FillPortions: =0
+                              Height: =nfTbl.RowH * nfTbl.Rows
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                            Children:
+                              - galTroRows:
+                                  Control: Gallery
+                                  Variant: Vertical
+                                  Properties:
+                                    AccessibleLabel: ="Items"
+                                    Fill: =nfTheme.Transparent
+                                    FocusedBorderColor: =nfTheme.Primary
+                                    FocusedBorderThickness: =nfSize.FocusRing
+                                    Height: =Parent.Height
+                                    ItemAccessibleLabel: =Coalesce(ThisItem.Title, ThisItem.'{FilenameWithExtension}')
+                                    Items: ='Contract Exhibits'
+                                    TemplatePadding: =0
+                                    TemplateSize: =nfTbl.RowH
+                                    TabIndex: =0
+                                    Visible: =IsBlank(locCexQuery)
+                                    Width: =Parent.Width
+                                  Children:
+                                    - conTroRow:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Fill: =nfTheme.Transparent
+                                          Height: =Parent.TemplateHeight - nfSize.Border
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =nfSpace.Md
+                                          PaddingLeft: =nfSpace.Lg
+                                          PaddingRight: =nfSpace.Lg
+                                          Width: =Max(0, Parent.TemplateWidth - 88)
+                                        Children:
+                                          - lblTroName:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfTheme.TextStrong
+                                                FillPortions: =3
+                                                FontWeight: =FontWeight.Semibold
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                Size: =nfType.Body
+                                                Text: |-
+                                                  =If(
+                                                      IsBlank(ThisItem.Title),
+                                                      ThisItem.'{FilenameWithExtension}',
+                                                      ThisItem.'{FilenameWithExtension}' & " — " & ThisItem.Title
+                                                  )
+                                                Wrap: =false
+                                          - lblTroOwner:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfTheme.TextBody
+                                                FillPortions: =2
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                Size: =nfType.Small
+                                                Text: ="Unavailable"
+                                                Visible: =Parent.Width >= 850
+                                                Wrap: =false
+                                          - lblTroCategory:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfTheme.TextBody
+                                                FillPortions: =2
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                Size: =nfType.Small
+                                                Text: ="Unavailable"
+                                                Visible: =Parent.Width >= 850
+                                                Wrap: =false
+                                          - conTroStatusCell:
+                                              Control: GroupContainer
+                                              Variant: ManualLayout
+                                              Properties:
+                                                DropShadow: =DropShadow.None
+                                                Fill: =nfTheme.Transparent
+                                                FillPortions: =0
+                                                Height: =nfTbl.RowH - nfSize.Border
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                Visible: =Parent.Width >= 850
+                                                Width: =100
+                                              Children:
+                                                - conTroPill:
+                                                    Control: GroupContainer
+                                                    Variant: ManualLayout
+                                                    Properties:
+                                                      DropShadow: =DropShadow.None
+                                                      Fill: =nfTheme.SurfaceAlt
+                                                      Height: =32
+                                                      RadiusBottomLeft: =nfRadius.Pill
+                                                      RadiusBottomRight: =nfRadius.Pill
+                                                      RadiusTopLeft: =nfRadius.Pill
+                                                      RadiusTopRight: =nfRadius.Pill
+                                                      Width: =Parent.Width
+                                                      Y: =7
+                                                    Children:
+                                                      - lblTroPill:
+                                                          Control: ModernText
+                                                          Properties:
+                                                            AccessibleLabel: ="Status " & Self.Text
+                                                            Align: =Align.Center
+                                                            Color: =nfTheme.TextBody
+                                                            FontWeight: =FontWeight.Semibold
+                                                            Height: =Parent.Height
+                                                            PaddingBottom: =0
+                                                            PaddingTop: =0
+                                                            Size: =nfType.Micro
+                                                            Text: ="Unavailable"
+                                                            Width: =Parent.Width
+                                                            Wrap: =false
+                                          - lblTroAmount:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                Align: =Align.Right
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfTheme.TextBody
+                                                FillPortions: =1.5
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                Size: =nfType.Small
+                                                Text: ="Unavailable"
+                                                Visible: =Parent.Width >= 850
+                                                Wrap: =false
+                                          - lblTroDue:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfTheme.TextBody
+                                                FillPortions: =1.5
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                Size: =nfType.Small
+                                                Text: =Text(ThisItem.Modified)
+                                                Visible: =Parent.Width >= 850
+                                                Wrap: =false
+                                    - conTroRowRule:
+                                        Control: GroupContainer
+                                        Variant: ManualLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Fill: =nfTheme.Divider
+                                          Height: =nfSize.Border
+                                          Width: =Parent.TemplateWidth
+                                          Y: =Parent.TemplateHeight - nfSize.Border
+                                    - btnTroRowOpen:
+                                        Control: Classic/Button
+                                        Properties:
+                                          BorderThickness: =0
+                                          Color: =nfTheme.TextStrong
+                                          Fill: =nfTheme.SurfaceAlt
+                                          FocusedBorderColor: =nfTheme.Primary
+                                          FocusedBorderThickness: =nfSize.FocusRing
+                                          Height: =44
+                                          HoverFill: =nfTheme.SurfaceAlt
+                                          OnSelect: |-
+                                            =UpdateContext({
+                                                locCexDetailsVisible: true,
+                                                locCexSelectedMode: "Browse",
+                                                locCexSelectedId: ThisItem.ID,
+                                                locCexSelectedPath: "",
+                                                locCexSelectedName: ThisItem.'{FilenameWithExtension}',
+                                                locCexSelectedTitle: ThisItem.Title,
+                                                locCexSelectedTarget: ThisItem.'{Link}',
+                                                locCexSelectedModified: Text(ThisItem.Modified),
+                                                locCexSelectedKind: If(ThisItem.'{IsFolder}', "Folder", "Document")
+                                            })
+                                          PressedFill: =nfTheme.SurfaceAlt
+                                          Size: =nfType.Small
+                                          Text: ="Details"
+                                          Tooltip: ="Show item details"
+                                          Width: =80
+                                          X: =Parent.TemplateWidth - Self.Width
+                                          Y: =2
+                              - galCexSearchRows:
+                                  Control: Gallery
+                                  Variant: Vertical
+                                  Properties:
+                                    AccessibleLabel: ="Search results"
+                                    Height: =Parent.Height
+                                    ItemAccessibleLabel: =Coalesce(ThisItem.Title, ThisItem.Filename)
+                                    Items: =locCexRows
+                                    TabIndex: =0
+                                    TemplatePadding: =0
+                                    TemplateSize: =nfTbl.RowH
+                                    Visible: =!IsBlank(locCexQuery) && !IsEmpty(locCexRows)
+                                    Width: =Parent.Width
+                                  Children:
+                                    - conCexSearchRow:
+                                        Control: GroupContainer
+                                        Variant: AutoLayout
+                                        Properties:
+                                          DropShadow: =DropShadow.None
+                                          Fill: =nfTheme.Transparent
+                                          Height: =Parent.TemplateHeight - nfSize.Border
+                                          LayoutAlignItems: =LayoutAlignItems.Stretch
+                                          LayoutDirection: =LayoutDirection.Horizontal
+                                          LayoutGap: =nfSpace.Md
+                                          PaddingLeft: =nfSpace.Lg
+                                          PaddingRight: =nfSpace.Lg
+                                          Width: =Parent.TemplateWidth
+                                        Children:
+                                          - lblCexSearchName:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: =Self.Text
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfTheme.TextStrong
+                                                FillPortions: =3
+                                                FontWeight: =FontWeight.Semibold
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                Size: =nfType.Body
+                                                Text: =ThisItem.Filename & If(IsBlank(ThisItem.Title), "", " — " & ThisItem.Title)
+                                                Wrap: =false
+                                          - lblCexSearchOwner:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Owner unavailable"
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfTheme.TextBody
+                                                FillPortions: =2
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                Size: =nfType.Small
+                                                Text: ="Unavailable"
+                                                Visible: =Parent.Width >= 938
+                                                Wrap: =false
+                                          - lblCexSearchCategory:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Category unavailable"
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfTheme.TextBody
+                                                FillPortions: =2
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                Size: =nfType.Small
+                                                Text: ="Unavailable"
+                                                Visible: =Parent.Width >= 938
+                                                Wrap: =false
+                                          - lblCexSearchStatus:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Status unavailable"
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfTheme.TextBody
+                                                FillPortions: =0
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                Size: =nfType.Small
+                                                Text: ="Unavailable"
+                                                Visible: =Parent.Width >= 938
+                                                Width: =100
+                                                Wrap: =false
+                                          - lblCexSearchAmount:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Amount unavailable"
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfTheme.TextBody
+                                                FillPortions: =1.5
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                Size: =nfType.Small
+                                                Text: ="Unavailable"
+                                                Visible: =Parent.Width >= 938
+                                                Wrap: =false
+                                          - lblCexSearchDue:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Due date unavailable"
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfTheme.TextBody
+                                                FillPortions: =1.5
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                Size: =nfType.Small
+                                                Text: ="Unavailable"
+                                                Visible: =Parent.Width >= 938
+                                                Wrap: =false
+                                          - lblCexSearchModified:
+                                              Control: ModernText
+                                              Properties:
+                                                AccessibleLabel: ="Modified " & Self.Text
+                                                AlignInContainer: =AlignInContainer.Stretch
+                                                Color: =nfTheme.TextBody
+                                                FillPortions: =1.5
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                Size: =nfType.Small
+                                                Text: =Coalesce(ThisItem.LastModifiedTime, "Unavailable")
+                                                Visible: =Parent.Width >= 938
+                                                Wrap: =false
+                                          - btnCexSearchDetails:
+                                              Control: ModernButton
+                                              Properties:
+                                                AccessibleLabel: ="Details for " & ThisItem.Filename
+                                                AlignInContainer: =AlignInContainer.Center
+                                                Appearance: =ButtonAppearance.Secondary
+                                                FillPortions: =0
+                                                Height: =44
+                                                LayoutMinHeight: =0
+                                                LayoutMinWidth: =0
+                                                OnSelect: |-
+                                                  =UpdateContext({
+                                                      locCexDetailsVisible: true,
+                                                      locCexSelectedMode: "Search",
+                                                      locCexSelectedId: Blank(),
+                                                      locCexSelectedPath: ThisItem.Path,
+                                                      locCexSelectedName: ThisItem.Filename,
+                                                      locCexSelectedTitle: ThisItem.Title,
+                                                      locCexSelectedTarget: ThisItem.Path,
+                                                      locCexSelectedModified: ThisItem.LastModifiedTime,
+                                                      locCexSelectedKind: "Not returned by search"
+                                                  })
+                                                Size: =nfType.Small
+                                                Text: ="Details"
+                                                Width: =80
+                              - conTroEmpty:
+                                  Control: GroupContainer
+                                  Variant: ManualLayout
+                                  Properties:
+                                    DropShadow: =DropShadow.None
+                                    Fill: =nfTheme.Surface
+                                    Height: =Parent.Height
+                                    Visible: |-
+                                      =If(
+                                          IsBlank(locCexQuery),
+                                          !locCexBrowseError && galTroRows.AllItemsCount = 0,
+                                          IsEmpty(locCexRows) && (locCexStatus = "Empty" || locCexStatus = "Error" || locCexStatus = "Loading")
+                                      )
+                                    Width: =Parent.Width
+                                  Children:
+                                    - lblTroEmptyTitle:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Align: =Align.Center
+                                          Color: =nfTheme.TextStrong
+                                          FontWeight: =FontWeight.Semibold
+                                          Height: =nfSize.Row
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =nfType.CardTitle
+                                          Text: |-
+                                            =If(
+                                                IsBlank(locCexQuery),
+                                                "No rows currently visible",
+                                                Switch(locCexStatus, "Loading", "Searching", "Error", "Search unavailable", "No matches")
+                                            )
+                                          Width: =Parent.Width
+                                          Wrap: =false
+                                          Y: =(Parent.Height - 180) / 2
+                                    - lblTroEmptyBody:
+                                        Control: ModernText
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Align: =Align.Center
+                                          Color: =nfTheme.TextMuted
+                                          Height: =96
+                                          PaddingBottom: =0
+                                          PaddingTop: =0
+                                          Size: =nfType.Small
+                                          Text: |-
+                                            =If(
+                                                IsBlank(locCexQuery),
+                                                "No rows are currently visible. The library may be empty, still loading, or unavailable. Use Refresh library to try again.",
+                                                Switch(locCexStatus, "Loading", "Waiting for search.", "Error", "Search failed. See the page status below for details.", "No indexed documents matched this search.")
+                                            )
+                                          VerticalAlign: =VerticalAlign.Top
+                                          Width: =Parent.Width
+                                          Y: =lblTroEmptyTitle.Y + lblTroEmptyTitle.Height
+                                    - btnTroEmptyClear:
+                                        Control: ModernButton
+                                        Properties:
+                                          AccessibleLabel: =Self.Text
+                                          Appearance: =ButtonAppearance.Secondary
+                                          Height: =44
+                                          OnSelect: |-
+                                            =Select(btnTroClearFilters)
+                                          RadiusBottomLeft: =nfRadius.Md
+                                          RadiusBottomRight: =nfRadius.Md
+                                          RadiusTopLeft: =nfRadius.Md
+                                          RadiusTopRight: =nfRadius.Md
+                                          Size: =nfType.Small
+                                          Text: =If(IsBlank(locCexQuery), "Refresh library", "Clear search")
+                                          Visible: =locCexStatus <> "Loading"
+                                          Width: =192
+                                          X: =(Parent.Width - Self.Width) / 2
+                                          Y: =lblTroEmptyBody.Y + lblTroEmptyBody.Height
+                        - conCexPaging:
+                            Control: GroupContainer
+                            Variant: AutoLayout
+                            Properties:
+                              AlignInContainer: =AlignInContainer.Stretch
+                              DropShadow: =DropShadow.None
+                              FillPortions: =0
+                              Height: =16 + lblCexPage.Height + 16 + 88 + If(locCexStatus = "Error" && !locCexPending, 52, 0)
+                              LayoutAlignItems: =LayoutAlignItems.Stretch
+                              LayoutDirection: =LayoutDirection.Vertical
+                              LayoutGap: =8
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingBottom: =8
+                              PaddingLeft: =16
+                              PaddingRight: =16
+                              PaddingTop: =8
+                              Visible: =!IsBlank(locCexQuery)
+                            Children:
+                              - lblCexPage:
+                                  Control: ModernText
+                                  Properties:
+                                    AccessibleLabel: =Self.Text
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    AutoHeight: =true
+                                    Color: =nfTheme.TextBody
+                                    FillPortions: =0
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    PaddingBottom: =0
+                                    PaddingLeft: =0
+                                    PaddingRight: =0
+                                    PaddingTop: =0
+                                    Size: =nfType.Small
+                                    Text: |-
+                                      ="Search offset " & Text(locCexOffset)
+                                      & If(locCexPending, ". Request queued.", "")
+                                      & If(locCexStatus = "Loading", ". Loading.", "")
+                                      & If(locCexStatus = "Error" && !locCexPending, ". Request at offset " & Text(locCexRequestOffset) & " failed. " & locCexMessage & If(IsEmpty(locCexRows), " No page was loaded.", " The displayed page has not changed."), "")
+                                      & If(locCexLimitReached || locCexOffset >= 50000, ". Search limit reached.", "")
+                                    Wrap: =true
+                              - btnCexRetryPage:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Retry the failed search page"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =ButtonAppearance.Secondary
+                                    DisplayMode: =If(locCexPending, DisplayMode.Disabled, DisplayMode.Edit)
+                                    FillPortions: =0
+                                    Height: =44
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =If(
+                                          locCexStatus = "Error" && !locCexPending && !IsBlank(locCexQuery) && locCexRequestOffset >= 0 && locCexRequestOffset <= 50000,
+                                          UpdateContext({
+                                              locCexPending: true, locCexDetailsVisible: false, locCexSelectedMode: "",
+                                              locCexSelectedId: Blank(), locCexSelectedPath: "", locCexSelectedName: "",
+                                              locCexSelectedTitle: "", locCexSelectedTarget: "", locCexSelectedModified: "",
+                                              locCexSelectedKind: ""
+                                          });
+                                          Select(btnCexSearch)
+                                      )
+                                    Text: ="Retry page"
+                                    Visible: =locCexStatus = "Error" && !locCexPending
+                                    Width: =Max(0, Parent.Width - 32)
+                              - btnCexPrevious:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Previous search page"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =ButtonAppearance.Secondary
+                                    DisplayMode: =If(locCexOffset > 0 && locCexStatus <> "Loading" && !locCexPending, DisplayMode.Edit, DisplayMode.Disabled)
+                                    FillPortions: =0
+                                    Height: =44
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =If(
+                                          locCexOffset > 0 && locCexStatus <> "Loading" && !locCexPending,
+                                          UpdateContext({
+                                              locCexPending: true, locCexRequestOffset: locCexOffset - 25,
+                                              locCexDetailsVisible: false, locCexSelectedMode: "", locCexSelectedId: Blank(),
+                                              locCexSelectedPath: "", locCexSelectedName: "", locCexSelectedTitle: "", locCexSelectedTarget: "",
+                                              locCexSelectedModified: "", locCexSelectedKind: ""
+                                          });
+                                          Select(btnCexSearch)
+                                      )
+                                    Text: ="Previous"
+                                    Width: =Max(0, Parent.Width - 32)
+                              - btnCexNext:
+                                  Control: ModernButton
+                                  Properties:
+                                    AccessibleLabel: ="Next search page"
+                                    AlignInContainer: =AlignInContainer.Stretch
+                                    Appearance: =ButtonAppearance.Secondary
+                                    DisplayMode: =If(locCexHasMore && !locCexLimitReached && locCexOffset + 25 <= 50000 && locCexStatus <> "Loading" && !locCexPending, DisplayMode.Edit, DisplayMode.Disabled)
+                                    FillPortions: =0
+                                    Height: =44
+                                    LayoutMinHeight: =0
+                                    LayoutMinWidth: =0
+                                    OnSelect: |-
+                                      =If(
+                                          locCexHasMore && !locCexLimitReached && locCexOffset + 25 <= 50000 && locCexStatus <> "Loading" && !locCexPending,
+                                          UpdateContext({
+                                              locCexPending: true, locCexRequestOffset: locCexOffset + 25,
+                                              locCexDetailsVisible: false, locCexSelectedMode: "", locCexSelectedId: Blank(),
+                                              locCexSelectedPath: "", locCexSelectedName: "", locCexSelectedTitle: "", locCexSelectedTarget: "",
+                                              locCexSelectedModified: "", locCexSelectedKind: ""
+                                          });
+                                          Select(btnCexSearch)
+                                      )
+                                    Text: ="Next"
+                                    Width: =Max(0, Parent.Width - 32)
+                  - conCexDetails:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        DropShadow: =DropShadow.None
+                        Fill: =nfTheme.Surface
+                        FillPortions: =0
+                        Height: =32 + lblCexDetailsName.Height + lblCexDetailsIdentity.Height + lblCexDetailsMetadata.Height + 32 + 88
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =8
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingBottom: =16
+                        PaddingLeft: =16
+                        PaddingRight: =16
+                        PaddingTop: =16
+                        Visible: =locCexDetailsVisible
+                        Width: =Min(Parent.Width - If(nfIsMobile, 2 * nfSpace.Lg, 2 * nfSpace.Xxl), nfPageMaxW)
+                      Children:
+                        - lblCexDetailsName:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AutoHeight: =true
+                              Color: =nfTheme.TextStrong
+                              FillPortions: =0
+                              FontWeight: =FontWeight.Semibold
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =nfType.Body
+                              Text: |-
+                                ="Filename: " & Coalesce(locCexSelectedName, "Unavailable")
+                              Wrap: =true
+                        - lblCexDetailsIdentity:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AutoHeight: =true
+                              Color: =nfTheme.TextBody
+                              FillPortions: =0
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =nfType.Small
+                              Text: |-
+                                =If(
+                                    locCexSelectedMode = "Browse",
+                                    "Contract Exhibits — item ID: " & Text(locCexSelectedId, "0"),
+                                    "Contract Exhibits — path locator: " & locCexSelectedPath
+                                )
+                              Wrap: =true
+                        - lblCexDetailsMetadata:
+                            Control: ModernText
+                            Properties:
+                              AccessibleLabel: =Self.Text
+                              AlignInContainer: =AlignInContainer.Stretch
+                              AutoHeight: =true
+                              Color: =nfTheme.TextBody
+                              FillPortions: =0
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingBottom: =0
+                              PaddingLeft: =0
+                              PaddingRight: =0
+                              PaddingTop: =0
+                              Size: =nfType.Small
+                              Text: |-
+                                ="Title: " & Coalesce(locCexSelectedTitle, "Unavailable") & Char(10)
+                                & "Kind: " & locCexSelectedKind & Char(10)
+                                & "Modified: " & Coalesce(locCexSelectedModified, "Unavailable") & Char(10)
+                                & "Owner: Unavailable" & Char(10)
+                                & "Status: Unavailable" & Char(10)
+                                & "Category: Unavailable" & Char(10)
+                                & "Amount: Unavailable" & Char(10)
+                                & "Due date: Unavailable"
+                              Wrap: =true
+                        - btnCexOpen:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Open selected item"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =ButtonAppearance.Primary
+                              DisplayMode: =If(IsBlank(locCexSelectedTarget), DisplayMode.Disabled, DisplayMode.Edit)
+                              FillPortions: =0
+                              Height: =44
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =If(
+                                    !IsBlank(locCexSelectedTarget),
+                                    IfError(
+                                        If(!Launch(locCexSelectedTarget), Notify("The item could not be opened.", NotificationType.Error)),
+                                        Notify("The item could not be opened.", NotificationType.Error)
+                                    )
+                                )
+                              Text: ="Open item"
+                              Width: =Max(0, Parent.Width - 32)
+                        - btnCexCloseDetails:
+                            Control: ModernButton
+                            Properties:
+                              AccessibleLabel: ="Close details"
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Appearance: =ButtonAppearance.Secondary
+                              FillPortions: =0
+                              Height: =44
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              OnSelect: |-
+                                =UpdateContext({
+                                    locCexDetailsVisible: false, locCexSelectedMode: "",
+                                    locCexSelectedId: Blank(), locCexSelectedPath: "",
+                                    locCexSelectedName: "", locCexSelectedTitle: "", locCexSelectedTarget: "",
+                                    locCexSelectedModified: "", locCexSelectedKind: ""
+                                })
+                              Text: ="Close details"
+                              Width: =Max(0, Parent.Width - 32)

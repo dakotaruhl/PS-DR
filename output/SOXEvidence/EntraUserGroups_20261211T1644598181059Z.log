@@ -1,0 +1,43 @@
+**********************
+PowerShell transcript start
+Start time: 20261211104459
+Username: AzureAD\DakotaRuhl
+RunAs User: AzureAD\DakotaRuhl
+Configuration Name: 
+Machine: 22397HM-DRUHL (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Users\DakotaRuhl\AppData\Local\Microsoft\WindowsApps\Microsoft.PowerShell_8wekyb3d8bbwe\pwsh.exe -NoProfile -ExecutionPolicy Bypass -Command Import-Module 'c:\Users\DakotaRuhl\.vscode\extensions\ms-vscode.powershell-2025.4.0\modules\PowerShellEditorServices\PowerShellEditorServices.psd1'; Start-EditorServices -HostName 'Visual Studio Code Host' -HostProfileId 'Microsoft.VSCode' -HostVersion '2025.4.0' -BundledModulesPath 'c:\Users\DakotaRuhl\.vscode\extensions\ms-vscode.powershell-2025.4.0\modules' -EnableConsoleRepl -StartupBanner "PowerShell Extension v2025.4.0
+Copyright (c) Microsoft Corporation.
+
+https://aka.ms/vscode-powershell
+Type 'help' to get help.
+" -LogLevel 'Warning' -LogPath 'c:\Users\DakotaRuhl\AppData\Roaming\Code\logs\20261211T095833\window1\exthost\ms-vscode.powershell' -SessionDetailsPath 'c:\Users\DakotaRuhl\AppData\Roaming\Code\User\globalStorage\ms-vscode.powershell\sessions\PSES-VSCode-12048-635406.json' -FeatureFlags @() 
+Process ID: 37132
+PSVersion: 7.7.1
+PSEdition: Core
+GitCommitId: 7.7.1
+OS: Microsoft Windows 10.0.26300
+Platform: Win32NT
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1, 6.0, 7.0
+PSRemotingProtocolVersion: 2.4
+SerializationVersion: 1.1.0.1
+WSManStackVersion: 3.0
+**********************
+Started UTC: 2026-12-11T16:44:59.8181059Z
+Tenant ID: 0bdf0e1f-a359-4b5c-9b79-9357e35ff8c6
+Scope: all enabled Entra user objects, direct group memberships only.
+Connected to Microsoft Graph
+Tenant ID: 0bdf0e1f-a359-4b5c-9b79-9357e35ff8c6
+App ID: ea2ca49b-d0df-4774-b611-86cf9dc9629f
+Users retrieved: 1436
+Status: SUCCESS
+Users: 1436
+Direct user-group assignments: 13260
+Users with no direct groups: 0
+Excel rows: 13260
+Excel: C:\Users\DakotaRuhl\Documents\PS-DR\output\SOXEvidence\EntraUserGroups_20261211T1644598181059Z.xlsx
+SHA256: 172E5E53E046EF47011BFAB39D143DDA2F7BF419748B239156744003B56EF72B
+Completed UTC: 2026-12-11T16:47:51.3649315Z
+**********************
+PowerShell transcript end
+End time: 20261211104751
+**********************

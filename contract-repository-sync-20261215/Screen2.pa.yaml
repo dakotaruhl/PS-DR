@@ -1,0 +1,151 @@
+Screens:
+  Screen2:
+    Properties:
+      LoadingSpinnerColor: =RGBA(56, 96, 178, 1)
+      OnVisible: |-
+        =UpdateContext({conAccessStatus: ""})
+    Children:
+      - conAccessShell:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            Height: =Parent.Height
+            LayoutAlignItems: =LayoutAlignItems.Stretch
+            LayoutDirection: =LayoutDirection.Vertical
+            LayoutGap: =24
+            LayoutOverflowY: =LayoutOverflow.Scroll
+            PaddingBottom: =24
+            PaddingLeft: =32
+            PaddingRight: =32
+            PaddingTop: =24
+            Width: =Parent.Width
+          Children:
+            - conAccessChrome:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  FillPortions: =0
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =16
+                  LayoutMinHeight: =64
+                  Width: =Parent.Width
+                Children:
+                  - conAccessChromeTitle:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: ="Contract Repository"
+                        FillPortions: =1
+                        FontWeight: =FontWeight.Bold
+                        Size: =20
+                        Text: ="Contract Repository"
+                  - conAccessTaskTitle:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: ="Document access"
+                        FillPortions: =1
+                        LayoutMinWidth: =180
+                        Size: =20
+                        Text: ="Document access"
+                  - conAccessBack:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: ="Back to Repository"
+                        Appearance: =ButtonAppearance.Outline
+                        Height: =48
+                        Layout: =ButtonLayout.TextOnly
+                        LayoutMinHeight: =48
+                        LayoutMinWidth: =200
+                        OnSelect: =Navigate(Screen1, ScreenTransition.None)
+                        Text: ="Back to Repository"
+                        Width: =200
+            - conAccessContent:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  LayoutAlignItems: =LayoutAlignItems.Stretch
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =16
+                  PaddingBottom: =8
+                  PaddingTop: =8
+                  Width: =Parent.Width
+                Children:
+                  - conAccessSelectedHeading:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: ="Selected document"
+                        FontWeight: =FontWeight.Semibold
+                        Height: =40
+                        LayoutMinHeight: =40
+                        Size: =20
+                        Text: ="Selected document"
+                  - conAccessFilename:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: ="Selected document filename"
+                        AutoHeight: =true
+                        FontWeight: =FontWeight.Bold
+                        Size: =16
+                        Text: =If(IsBlank(varSelectedDocument), "No document selected", Coalesce(varSelectedDocument.'{FilenameWithExtension}', varSelectedDocument.'{Name}', varSelectedDocument.Title, "Unnamed document"))
+                  - conAccessMetadata:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: ="Available repository metadata"
+                        AutoHeight: =true
+                        LayoutMinHeight: =96
+                        Size: =14
+                        Text: |-
+                          =If(IsBlank(varSelectedDocument), "Return to Repository and select a document to view its available metadata.", "Library: Contract Exhibits" & Char(10) & "Path: " & Coalesce(varSelectedDocument.'{Path}', "Not available") & Char(10) & "Modified: " & If(IsBlank(varSelectedDocument.Modified), "Not available", Text(varSelectedDocument.Modified, "[$-en-US]m/d/yyyy h:mm AM/PM")) & Char(10) & "Description: " & Coalesce(varSelectedDocument.OData__ExtendedDescription, "Not available") & Char(10) & "Version: " & Coalesce(varSelectedDocument.'{VersionNumber}', "Not available"))
+                  - conAccessOpen:
+                      Control: ModernButton
+                      Properties:
+                        AccessibleLabel: =If(IsBlank(varSelectedDocument), "Open document unavailable because no document is selected", "Open " & Coalesce(varSelectedDocument.'{FilenameWithExtension}', varSelectedDocument.'{Name}', varSelectedDocument.Title, "selected document"))
+                        DisplayMode: =If(IsBlank(varSelectedDocument) || conAccessStatus = "Opening document...", DisplayMode.Disabled, DisplayMode.Edit)
+                        Height: =48
+                        Layout: =ButtonLayout.TextOnly
+                        LayoutMinHeight: =48
+                        LayoutMinWidth: =240
+                        OnSelect: |-
+                          =If(IsBlank(varSelectedDocument), UpdateContext({conAccessStatus: "Unable to open: no document is selected."}), If(IsBlank(varSelectedDocument.'{Link}'), UpdateContext({conAccessStatus: "Unable to open: the selected item has no SharePoint link. The access path is missing or unsupported."}), IfError(Launch(varSelectedDocument.'{Link}'); UpdateContext({conAccessStatus: "Opening document..."}), UpdateContext({conAccessStatus: "Unable to open the document: SharePoint returned an access or connectivity failure."}))))
+                        Text: ="Open document"
+                        Width: =240
+                  - conAccessLink:
+                      Control: ModernLink
+                      Properties:
+                        AccessibleLabel: ="Open selected document in SharePoint"
+                        AutoHeight: =true
+                        DisplayMode: =If(conAccessStatus = "Opening document...", DisplayMode.Disabled, DisplayMode.Edit)
+                        Height: =44
+                        LayoutMinHeight: =44
+                        LayoutMinWidth: =320
+                        Text: ="Open selected document in SharePoint"
+                        URL: =If(IsBlank(varSelectedDocument), "", varSelectedDocument.'{Link}')
+                        Visible: =!IsBlank(varSelectedDocument) && !IsBlank(varSelectedDocument.'{Link}')
+                        Width: =320
+                  - conAccessStatusHeading:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: ="Access status"
+                        FontWeight: =FontWeight.Semibold
+                        Height: =40
+                        LayoutMinHeight: =40
+                        Size: =20
+                        Text: ="Access status"
+                  - conAccessStatusText:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: ="Document access status"
+                        AutoHeight: =true
+                        LayoutMinHeight: =64
+                        Size: =14
+                        Text: |-
+                          =If(!IsBlank(conAccessStatus), conAccessStatus, If(IsBlank(varSelectedDocument), "Status: No document is selected. Return to Repository to choose an item.", If(IsBlank(varSelectedDocument.'{Link}'), "Status: Unable to open. No {Link} was returned for this item; access is missing or unsupported.", "Status: Ready. The SharePoint link is available. Opening may still fail if the item is missing or inaccessible.")))
+                  - conAccessLimitation:
+                      Control: ModernText
+                      Properties:
+                        AccessibleLabel: ="Standard SharePoint access limitation"
+                        AutoHeight: =true
+                        LayoutMinHeight: =48
+                        Size: =12
+                        Text: |-
+                          ="Supported path: standard SharePoint access using the returned {Link}. This screen does not invoke a Premium alternative, and full-text PDF or body search is not available."

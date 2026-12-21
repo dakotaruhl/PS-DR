@@ -1,0 +1,167 @@
+Screens:
+  scrListBrowse:
+    Properties:
+      Fill: =nfTheme.Canvas
+      OnVisible: |-
+        =// Defines gblThemeName, the theme the color tokens read, while nothing else has set it: Light.
+        If(IsBlank(gblThemeName), Set(gblThemeName, "Light"))
+    Children:
+      - cntLyLbRoot:
+          Control: GroupContainer
+          Variant: AutoLayout
+          Properties:
+            DropShadow: =DropShadow.None
+            Fill: =nfTheme.Canvas
+            Height: =Parent.Height
+            LayoutDirection: =LayoutDirection.Vertical
+            Width: =Parent.Width
+          Children:
+            - cntLyLbHeader:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =nfTheme.Surface
+                  FillPortions: =0
+                  Height: =64
+                  LayoutAlignItems: =LayoutAlignItems.Center
+                  LayoutDirection: =LayoutDirection.Horizontal
+                  LayoutGap: =8
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingLeft: =If(App.Width >= 640, 24, 16)
+                  PaddingRight: =If(App.Width >= 640, 24, 16)
+                Children:
+                  - lblLyLbTitle:
+                      Control: Label
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        Color: =nfTheme.TextStrong
+                        FillPortions: =1
+                        FontWeight: =FontWeight.Semibold
+                        Height: =32
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        PaddingLeft: =0
+                        PaddingRight: =0
+                        Role: =TextRole.Heading1
+                        Size: =15
+                        Text: ="Items"
+                        Wrap: =false
+                  - cntLyLbSearch:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        AlignInContainer: =AlignInContainer.Center
+                        BorderColor: =nfTheme.BorderStrong
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.None
+                        Fill: =nfTheme.SurfaceAlt
+                        FillPortions: =0
+                        Height: =44
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                        Width: =Min(424, Max(140, Parent.Width - 176))
+                      Children:
+                        - lblLyLbSearch:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Center
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =nfTheme.TextBody
+                              FillPortions: =1
+                              Height: =40
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingLeft: =12
+                              PaddingRight: =12
+                              Size: =10.5
+                              Text: ="Search and actions go here"
+            - cntLyLbBody:
+                Control: GroupContainer
+                Variant: AutoLayout
+                Properties:
+                  DropShadow: =DropShadow.None
+                  Fill: =Color.Transparent
+                  LayoutDirection: =LayoutDirection.Vertical
+                  LayoutGap: =12
+                  LayoutMinHeight: =0
+                  LayoutMinWidth: =0
+                  PaddingBottom: =If(App.Width >= 640, 24, 16)
+                  PaddingLeft: =If(App.Width >= 640, 24, 16)
+                  PaddingRight: =If(App.Width >= 640, 24, 16)
+                  PaddingTop: =If(App.Width >= 640, 24, 16)
+                Children:
+                  - cntLyLbFilters:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =nfTheme.BorderStrong
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.None
+                        Fill: =nfTheme.SurfaceAlt
+                        FillPortions: =0
+                        Height: =40
+                        LayoutAlignItems: =LayoutAlignItems.Center
+                        LayoutDirection: =LayoutDirection.Horizontal
+                        LayoutGap: =8
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                      Children:
+                        - lblLyLbFilters:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Center
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =nfTheme.TextBody
+                              FillPortions: =1
+                              Height: =40
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingLeft: =12
+                              PaddingRight: =12
+                              Size: =10.5
+                              Text: ="Filters go here"
+                  - cntLyLbList:
+                      Control: GroupContainer
+                      Variant: AutoLayout
+                      Properties:
+                        BorderColor: =nfTheme.BorderStrong
+                        BorderThickness: =1
+                        DropShadow: =DropShadow.None
+                        Fill: =nfTheme.SurfaceAlt
+                        LayoutAlignItems: =LayoutAlignItems.Stretch
+                        LayoutDirection: =LayoutDirection.Vertical
+                        LayoutGap: =8
+                        LayoutMinHeight: =0
+                        LayoutMinWidth: =0
+                        RadiusBottomLeft: =12
+                        RadiusBottomRight: =12
+                        RadiusTopLeft: =12
+                        RadiusTopRight: =12
+                      Children:
+                        - lblLyLbList:
+                            Control: Label
+                            Properties:
+                              Align: =Align.Center
+                              AlignInContainer: =AlignInContainer.Stretch
+                              Color: =nfTheme.TextBody
+                              FillPortions: =1
+                              Height: =40
+                              LayoutMinHeight: =0
+                              LayoutMinWidth: =0
+                              PaddingLeft: =12
+                              PaddingRight: =12
+                              Size: =10.5
+                              Text: ="List or table goes here"

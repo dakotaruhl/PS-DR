@@ -32,13 +32,13 @@ kclothier@erock.com
 The URL of the SharePoint Online site that will receive the copied OneDrive content.
 
 Example:
-https://enchantedrock.sharepoint.com/sites/Safety
+https://enchantedrock.sharepoint.com/sites/itdepartment
 
 .PARAMETER DestinationSiteRelativeFolder
 The site-relative path of the destination folder within the SharePoint site.
 
 Example:
-Shared Documents/Archive/Kevin Clothier - OneDrive
+Shared Documents/Archive/Lora Lewis - OneDrive
 
 .PARAMETER excludeFiles
 Optional comma-separated list of top-level files that should not be copied.
@@ -123,21 +123,21 @@ connection, source discovery, or destination validation terminates the migration
 
 .EXAMPLE
 .\R-SharePoint\Copy-OneDriveToSharePoint.ps1 `
-    -SourceUserUPN "RJung@erock.com" `
-    -DestinationSiteUrl "https://enchantedrock.sharepoint.com/sites/EEs/" `
-    -DestinationSiteRelativeFolder "Shared Documents/Archive/Robyn Jung - OneDrive"
+    -SourceUserUPN "llewis-sc@erock.com" `
+    -DestinationSiteUrl "https://enchantedrock.sharepoint.com/sites/itdepartment/" `
+    -DestinationSiteRelativeFolder "Shared Documents/Archive/Lora Lewis - OneDrive"
 
-Copies the user's OneDrive Documents content to the specified SharePoint archive folder.
+Copies the user's OneDrive Documents content to the specified SharePoint archive folder for Lora Lewis's OneDrive.
 
 .EXAMPLE
 .\R-SharePoint\Copy-OneDriveToSharePoint.ps1 `
-    -SourceUserUPN "RJung@erock.com" `
-    -DestinationSiteUrl "https://enchantedrock.sharepoint.com/sites/EEs/" `
-    -DestinationSiteRelativeFolder "Shared Documents/Archive/Robyn Jung - OneDrive" `
-    -excludeFolders "Forms,Temporary,Apps,downloads,attachments" `
+    -SourceUserUPN "llewis-sc@erock.com" `
+    -DestinationSiteUrl "https://enchantedrock.sharepoint.com/sites/itdepartment/" `
+    -DestinationSiteRelativeFolder "Shared Documents/Archive/Lora Lewis - OneDrive" `
+    -excludeFolders "Forms,Temporary,Apps" `
     -excludeFiles "desktop.ini"
 
-Performs the migration while excluding the specified top-level files and folders.
+Performs the migration while excluding the specified top-level files and folders for Lora Lewis's OneDrive.
 #>
 
 #Requires -Modules PnP.PowerShell
