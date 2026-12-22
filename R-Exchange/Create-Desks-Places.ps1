@@ -296,7 +296,7 @@ $report = foreach ($list in $roomLists) {
 
 $report | Format-Table -AutoSize
 
-$desk = "Visitor1096a7d751797016591006@erock.com"
+$desk = "Visitor2d9ff0b7f1797016659570@erock.com"
 
 Set-CalendarProcessing -Identity $desk `
     -AutomateProcessing AutoAccept `
